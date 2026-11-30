@@ -1,0 +1,93 @@
+# Mercearia Pro Cloud
+
+SaaS multi-lojista para mercearias, hortifrútis, açougues, padarias, adegas e pet shops:
+vitrine digital, estoque em tempo real e Checkout Integrado InfinitePay.
+
+**Assinatura de propriedade (UUID v5):** `2dfce9de-de4b-57ae-a291-a170c20195cd`
+**Repositório:** https://github.com/bigfatalbear/mercearia-pro-cloud
+**PWA:** https://bigfatalbear.github.io/mercearia-pro-cloud/
+
+## Arquitetura (custo zero)
+
+| Camada | Tecnologia |
+| --- | --- |
+| Frontend | React 18 + Vite + TypeScript + Tailwind CSS + Lucide |
+| Distribuição | PWA (GitHub Pages) e Desktop Windows (Electron/NSIS) |
+| Banco/Auth/Realtime | Supabase PostgreSQL 17 + Auth + Realtime + Edge Functions + RLS |
+| Imagens | Cloudflare R2 (S3 API) com compressão WebP no navegador |
+| Pagamentos | Checkout Integrado InfinitePay (licenças na conta da plataforma; vendas na conta do lojista) |
+
+## Caminhos de armazenamento
+
+- **Relacional:** PostgreSQL gerenciado via Supabase, schema `public` com RLS (ver `supabase/migrations/0001_init.sql`).
+- **Mídia:** `merchants/{merchant_id}/products/{product_id}.webp` e `merchants/{merchant_id}/brand/logo.webp` no bucket R2 `mercearia-pro-cloud`.
+- **Offline:** IndexedDB `mercearia_pro_cloud_db` (catálogo em cache) + Service Worker `public/sw.js`.
+- **Desktop Windows:** diretório configurável `./data/mercearia-pro-cloud/` (criado pelo `electron/main.cjs`).
+
+Esses caminhos também aparecem no painel super-admin (`#/admin`).
+
+## Executar localmente
+
+```bash
+npm install
+npm run dev
+```
+
+As variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` vêm de `.env.local` (não versionado; modelo em `.env.example`).
+
+```bash
+npm run typecheck
+npm run build
+npm run electron:dev     # Desktop em desenvolvimento
+npm run electron:build   # Instalador NSIS com atalho na área de trabalho
+```
+
+## Banco de dados
+
+Aplique a migration (uma vez) via CLI:
+
+```bash
+supabase link --project-ref qjyhapffwdwagkpizlhc
+supabase db push
+```
+
+Ou cole `supabase/migrations/0001_init.sql` no SQL Editor do Supabase.
+Detalhes de RLS, RPCs e realtime: `supabase/README.md`.
+
+Para liberar o acesso super-admin, insira o UUID do usuário auth em `public.platform_admins`:
+
+```sql
+INSERT INTO platform_admins(user_id) VALUES ('UUID_DO_USUARIO');
+```
+
+## Edge Functions
+
+```bash
+supabase secrets set --env-file .env.local
+supabase functions deploy create-checkout --project-ref qjyhapffwdwagkpizlhc
+supabase functions deploy infinitepay-webhook --project-ref qjyhapffwdwagkpizlhc
+supabase functions deploy r2-presigned-url --project-ref qjyhapffwdwagkpizlhc
+supabase functions deploy release-reservations --project-ref qjyhapffwdwagkpizlhc
+```
+
+Detalhes e testes com `curl`: `supabase/functions/README.md`.
+A limpeza de reservas expiradas é agendada por `.github/workflows/cleanup.yml` (a cada 5 minutos) — não usa `pg_cron`.
+
+> InfinitePay não possui sandbox nem assinatura de webhook: o teste é uma cobrança real de valor baixo e a confirmação usa `payment_check` com o `order_nsu`.
+
+## Fluxo de pedido
+
+1. Cliente monta carrinho limitado a `stock_available`.
+2. RPC `reserve_order_stock` valida estoque atomicamente, incrementa `stock_reserved` por 15 min e cria o pedido `pending_payment`.
+3. Edge Function `create-checkout` gera o link com a InfiniteTag **do lojista**; pagamento cai direto na conta dele.
+4. Webhook `paid` valida via `payment_check` e chama `confirm_order_payment` (converte reserva em baixa definitiva).
+5. Resposta do webhook: HTTP 200 `{ "success": true, "message": null }`.
+6. Reservas expiradas são devolvidas ao estoque pelo workflow agendado.
+
+## Licença SaaS
+
+20 dias de trial (`trial_ends_at`). Após expirar, RLS bloqueia escrita e a tela `#/renovar` abre o Checkout Integrado com a InfiniteTag da plataforma (`$fabiosilvaanjos`). Webhook `paid` chama `activate_license` (+30 dias ou +365 dias no plano anual).
+
+## Apoio ao desenvolvedor
+
+Botão com o texto exato `ajude o desenvolvedor` presente em todas as telas. Modal com QR Code gerado localmente e botão **Copiar Código PIX** para a chave Copia e Cola definida em `src/core/config.ts`.
