@@ -69,6 +69,21 @@ export const DEFAULT_CATEGORIES: Record<keyof typeof NICHE_LABELS, string[]> = {
 
 export const CATALOG_ITEM_LABELS = ['produto', 'serviço', 'item', 'peça'] as const;
 
+export const DEFAULT_DELIVERY_REGIONS = [
+  'Centro',
+  'Zona Norte',
+  'Zona Sul',
+  'Zona Leste',
+  'Zona Oeste',
+  'Bairro Alto',
+  'Jardim das Flores',
+  'Vila Nova',
+  'Distrito Industrial',
+  'Região Metropolitana',
+] as const;
+
+export const MAX_DELIVERY_REGIONS = 10;
+
 export const READY_THEMES = [
   { name: 'Verde Fresco', primary: '#16a34a', accent: '#f59e0b', tone: '#ffffff' },
   { name: 'Laranja Mercado', primary: '#ea580c', accent: '#0ea5e9', tone: '#fffbeb' },

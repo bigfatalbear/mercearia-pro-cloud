@@ -21,6 +21,7 @@ interface CheckoutForm {
   name: string;
   whatsapp: string;
   deliveryType: DeliveryType;
+  deliveryZone: string;
   addressLine: string;
   addressNumber: string;
   complement: string;
@@ -32,7 +33,7 @@ interface CheckoutForm {
 }
 
 const EMPTY_FORM: CheckoutForm = {
-  name: '', whatsapp: '', deliveryType: 'delivery', addressLine: '', addressNumber: '',
+  name: '', whatsapp: '', deliveryType: 'delivery', deliveryZone: '', addressLine: '', addressNumber: '',
   complement: '', neighborhood: '', city: '', state: '', zipCode: '', notes: '',
 };
 
@@ -122,7 +123,8 @@ export function Store({ slug }: { slug: string }) {
   const lines = useMemo(() => Object.values(cart), [cart]);
   const itemCount = lines.reduce((sum, line) => sum + line.quantity, 0);
   const subtotal = lines.reduce((sum, line) => sum + (line.product.promo_price_cents || line.product.price_cents) * line.quantity, 0);
-  const deliveryFee = store && form.deliveryType === 'delivery' ? store.delivery_fee_cents : 0;
+  const selectedRegion = store?.delivery_regions?.find((region) => region.name === form.deliveryZone);
+  const deliveryFee = store && form.deliveryType === 'delivery' ? (selectedRegion?.fee_cents ?? store.delivery_fee_cents) : 0;
   const total = subtotal + deliveryFee;
   const belowMinimum = Boolean(store && form.deliveryType === 'delivery' && subtotal < store.min_order_cents);
 
@@ -187,6 +189,7 @@ export function Store({ slug }: { slug: string }) {
         p_city: form.city.trim() || null,
         p_state: form.state.trim() || null,
         p_zip_code: form.zipCode.trim() || null,
+        p_delivery_zone: form.deliveryType === 'delivery' ? form.deliveryZone || null : null,
         p_notes: form.notes.trim() || null,
       });
       const checkout = await createCheckout({
@@ -396,6 +399,20 @@ export function Store({ slug }: { slug: string }) {
               Retirada na loja
             </button>
           </div>
+          {form.deliveryType === 'delivery' && store.delivery_regions.length > 0 && (
+            <label className="block">
+              <span className="label">Região de entrega</span>
+              <select className="input" value={form.deliveryZone} onChange={(e) => setForm({ ...form, deliveryZone: e.target.value })}>
+                <option value="">Taxa padrão — {formatBRL(store.delivery_fee_cents)}</option>
+                {store.delivery_regions.map((region) => (
+                  <option key={region.name} value={region.name}>
+                    {region.name} — {formatBRL(region.fee_cents)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+
           {form.deliveryType === 'delivery' && (
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="block sm:col-span-2"><span className="label">Rua / Avenida *</span><input className="input" required value={form.addressLine} onChange={(e) => setForm({ ...form, addressLine: e.target.value })} /></label>
@@ -410,7 +427,7 @@ export function Store({ slug }: { slug: string }) {
           <label className="block"><span className="label">Observação geral</span><textarea className="input" rows={2} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} /></label>
           <div className="rounded-xl bg-gray-50 p-3 text-sm">
             <div className="flex justify-between"><span>Produtos</span><span>{formatBRL(subtotal)}</span></div>
-            {form.deliveryType === 'delivery' && <div className="flex justify-between"><span>Entrega</span><span>{formatBRL(store.delivery_fee_cents)}</span></div>}
+            {form.deliveryType === 'delivery' && <div className="flex justify-between"><span>Entrega{selectedRegion ? ` · ${selectedRegion.name}` : ''}</span><span>{formatBRL(deliveryFee)}</span></div>}
             <div className="mt-1 flex justify-between border-t border-gray-200 pt-1 font-black"><span>Total</span><span>{formatBRL(total)}</span></div>
           </div>
           {belowMinimum && <p className="rounded-xl bg-amber-50 p-3 text-xs font-semibold text-amber-800">Pedido mínimo para entrega: {formatBRL(store.min_order_cents)}.</p>}

@@ -35,6 +35,12 @@ export interface OpeningHours {
   days: number[];
 }
 
+export interface DeliveryRegion {
+  name: string;
+  fee_cents: number;
+  active: boolean;
+}
+
 export interface Merchant {
   id: string;
   slug: string;
@@ -56,6 +62,7 @@ export interface Merchant {
   delivery_fee_cents: number;
   min_order_cents: number;
   opening_hours: OpeningHours;
+  delivery_regions: DeliveryRegion[];
   is_open: boolean;
   onboarding_done: boolean;
   trial_ends_at: string;
@@ -81,6 +88,7 @@ export type PublicStore = Pick<
   | 'delivery_fee_cents'
   | 'min_order_cents'
   | 'opening_hours'
+  | 'delivery_regions'
   | 'is_open'
 >;
 
@@ -216,6 +224,7 @@ export interface ReserveOrderPayload {
   p_city: string | null;
   p_state: string | null;
   p_zip_code: string | null;
+  p_delivery_zone: string | null;
   p_notes: string | null;
 }
 

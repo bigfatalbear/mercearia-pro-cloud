@@ -53,6 +53,14 @@ na conta dele. A API Key da plataforma é usada somente nas cobranças de licen�
 O webhook também consulta `payment_check` com a credencial do lojista correspondente.
 A vitrine pública nunca expõe `infinite_tag` nem `infinite_api_key`.
 
+## Taxa de entrega por região
+
+Cada lojista configura em `#/configuracoes` pelo menos 10 regiões com nome, preço e
+status (ativar/desativar). No checkout, o cliente escolhe a região; a RPC
+`reserve_order_stock` recalcula a taxa no servidor (`delivery_fee_cents_for_zone`),
+sem aceitar valores enviados pelo navegador. Se nenhuma região for escolhida ou
+estiver ativa, vale a taxa fixa do lojista. Na retirada na loja, a taxa é zero.
+
 ## Link personalizado da vitrine
 
 Cada lojista escolhe o slug do próprio link em `#/configuracoes` (com verificação de

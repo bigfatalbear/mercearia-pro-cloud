@@ -1,14 +1,14 @@
 /** Mercearia Pro Cloud · configurações da loja (pagamento e marca) · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useEffect, useState, type FormEvent } from 'react';
-import { BadgeCheck, CreditCard, KeyRound, Link2, Palette, Share2, Store } from 'lucide-react';
+import { BadgeCheck, CreditCard, KeyRound, Link2, MapPin, Palette, Plus, Share2, Store } from 'lucide-react';
 import { AppShell } from '@/components/Shell';
 import { ShareStoreModal } from '@/components/ShareStoreModal';
 import { Loading } from '@/components/ui';
 import { checkSlugAvailable, updateMerchant } from '@/core/api';
-import { CATALOG_ITEM_LABELS } from '@/core/config';
+import { CATALOG_ITEM_LABELS, DEFAULT_DELIVERY_REGIONS } from '@/core/config';
 import { useAuth, useMerchant } from '@/core/hooks';
 import { storefrontUrl } from '@/core/links';
-import type { Niche } from '@/core/types';
+import type { DeliveryRegion, Niche } from '@/core/types';
 import { slugify } from '@/core/utils';
 import { NICHE_LABELS } from '@/core/config';
 
@@ -26,6 +26,9 @@ export function Settings() {
   const [slugAvailable, setSlugAvailable] = useState<boolean | null>(null);
   const [shareMessage, setShareMessage] = useState('');
   const [baseUrl, setBaseUrl] = useState('');
+  const [regions, setRegions] = useState<DeliveryRegion[]>(
+    DEFAULT_DELIVERY_REGIONS.map((name) => ({ name, fee_cents: 0, active: false })),
+  );
   const [shareOpen, setShareOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -42,6 +45,7 @@ export function Settings() {
     setSlug(merchant.slug);
     setShareMessage(merchant.share_message ?? '');
     setBaseUrl(merchant.storefront_base_url ?? '');
+    setRegions(merchant.delivery_regions?.length ? merchant.delivery_regions : DEFAULT_DELIVERY_REGIONS.map((name) => ({ name, fee_cents: 0, active: false })));
   }, [merchant]);
 
   useEffect(() => {
@@ -81,6 +85,9 @@ export function Settings() {
         slug: slugify(slug),
         share_message: shareMessage.trim() || null,
         storefront_base_url: baseUrl.trim() || null,
+        delivery_regions: regions
+          .map((region) => ({ name: region.name.trim(), fee_cents: Math.max(0, Math.round(region.fee_cents)), active: region.active }))
+          .filter((region) => region.name.length > 0),
         infinite_tag: infiniteTag.trim(),
         infinite_api_key: apiKey.trim() || null,
         payment_configured_at: new Date().toISOString(),
@@ -184,6 +191,59 @@ export function Settings() {
           <button type="button" onClick={() => setShareOpen(true)} className="btn-ghost mt-3">
             <Share2 size={16} /> Copiar link, WhatsApp e QR Code
           </button>
+        </section>
+
+        <section className="card lg:col-span-2">
+          <h2 className="flex items-center gap-2 font-bold text-gray-900"><MapPin size={18} className="text-brand-primary" /> Taxa de entrega por região</h2>
+          <p className="mt-1 text-xs text-gray-500">Cadastre pelo menos 10 regiões com seu respectivo custo. O cliente escolhe a região no checkout e o valor é calculado no servidor.</p>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[520px] text-left text-xs">
+              <thead className="text-gray-400">
+                <tr><th className="pb-2">Região</th><th className="pb-2">Taxa (R$)</th><th className="pb-2 text-center">Ativa</th></tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {regions.map((region, index) => (
+                  <tr key={index}>
+                    <td className="py-1.5 pr-2">
+                      <input
+                        className="input !py-2"
+                        value={region.name}
+                        onChange={(e) => setRegions((prev) => prev.map((item, i) => (i === index ? { ...item, name: e.target.value } : item)))}
+                        placeholder="Nome da região"
+                      />
+                    </td>
+                    <td className="py-1.5 pr-2">
+                      <input
+                        className="input !py-2"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value={(region.fee_cents / 100).toFixed(2)}
+                        onChange={(e) => setRegions((prev) => prev.map((item, i) => (i === index ? { ...item, fee_cents: Math.max(0, Math.round(Number(e.target.value || 0) * 100)) } : item)))}
+                      />
+                    </td>
+                    <td className="py-1.5 text-center">
+                      <input
+                        type="checkbox"
+                        className="h-4 w-4 accent-[var(--brand-primary)]"
+                        checked={region.active}
+                        onChange={(e) => setRegions((prev) => prev.map((item, i) => (i === index ? { ...item, active: e.target.checked } : item)))}
+                      />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <button
+            type="button"
+            onClick={() => setRegions((prev) => [...prev, { name: `Região ${prev.length + 1}`, fee_cents: 0, active: false }])}
+            disabled={regions.length >= 20}
+            className="btn-ghost mt-3 !py-2 text-xs"
+          >
+            <Plus size={14} /> Adicionar região ({regions.length}/20)
+          </button>
+          <p className="mt-2 text-[11px] text-gray-400">Regiões desativadas não aparecem para o cliente. Se nenhuma for escolhida, vale a taxa fixa configurada no onboarding.</p>
         </section>
 
         <div className="lg:col-span-2">
