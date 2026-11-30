@@ -1,5 +1,5 @@
 /** Mercearia Pro Cloud · landing · 2dfce9de-de4b-57ae-a291-a170c20195cd */
-import { ArrowRight, Boxes, MapPin, MessageCircle, Smartphone, Store, Zap } from 'lucide-react';
+import { ArrowRight, Boxes, MapPin, MessageCircle, ShieldCheck, Smartphone, Store, Zap } from 'lucide-react';
 import { Link } from '@/core/router';
 import { SupportButton } from '@/components/SupportButton';
 import {
@@ -28,6 +28,7 @@ export function Landing() {
         </div>
         <nav className="flex items-center gap-2">
           <Link to="/loja/demo" className="btn-ghost !py-2 text-xs">Ver vitrine</Link>
+          <Link to="/admin" className="btn-ghost !py-2 text-xs"><ShieldCheck size={14} /> Admin</Link>
           <Link to="/cadastro" className="btn-primary !py-2 text-xs">Começar grátis</Link>
         </nav>
       </header>
@@ -51,6 +52,9 @@ export function Landing() {
             </Link>
             <Link to="/loja/demo" className="btn-ghost !px-6 !py-3.5 text-sm">
               Explorar uma vitrine
+            </Link>
+            <Link to="/admin" className="btn-ghost !px-6 !py-3.5 text-sm">
+              <ShieldCheck size={16} /> Área do administrador
             </Link>
           </div>
         </section>
