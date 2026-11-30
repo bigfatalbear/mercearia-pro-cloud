@@ -53,6 +53,15 @@ na conta dele. A API Key da plataforma é usada somente nas cobranças de licen�
 O webhook também consulta `payment_check` com a credencial do lojista correspondente.
 A vitrine pública nunca expõe `infinite_tag` nem `infinite_api_key`.
 
+## Link personalizado da vitrine
+
+Cada lojista escolhe o slug do próprio link em `#/configuracoes` (com verificação de
+disponibilidade) e pode definir uma mensagem de compartilhamento e uma URL base própria.
+O painel gera o link completo, o envio via WhatsApp e um QR Code — tudo localmente, sem custo.
+Quando a URL base é informada, links como `https://minhaloja.com/#/loja/meu-slug` são gerados;
+o suporte a domínio/subdomínio por lojista via Cloudflare Worker pode ser ativado depois sem
+alterar o banco.
+
 ## Banco de dados
 
 Aplique a migration (uma vez) via CLI:

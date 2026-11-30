@@ -1,10 +1,12 @@
 /** Mercearia Pro Cloud · painel do lojista · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useEffect, useState } from 'react';
-import { Boxes, ClipboardList, Copy, ExternalLink, Package, Store as StoreIcon } from 'lucide-react';
+import { Boxes, ClipboardList, Copy, ExternalLink, Package, Share2, Store as StoreIcon } from 'lucide-react';
 import { AppShell } from '@/components/Shell';
+import { ShareStoreModal } from '@/components/ShareStoreModal';
 import { EmptyState, Loading } from '@/components/ui';
 import { listOrders, listProducts, updateMerchant } from '@/core/api';
 import { useAuth, useMerchant } from '@/core/hooks';
+import { storefrontUrl } from '@/core/links';
 import { Link } from '@/core/router';
 import type { OrderWithItems, Product } from '@/core/types';
 import { formatBRL } from '@/core/utils';
@@ -15,6 +17,7 @@ export function Dashboard() {
   const [products, setProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<OrderWithItems[]>([]);
   const [copied, setCopied] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
 
   useEffect(() => {
     if (!merchant) return;
@@ -33,7 +36,7 @@ export function Dashboard() {
   const revenue = orders
     .filter((order) => ['paid_preparing', 'ready', 'delivered'].includes(order.status))
     .reduce((sum, order) => sum + order.total_cents, 0);
-  const storeUrl = `${window.location.origin}${window.location.pathname}#/loja/${merchant.slug}`;
+  const storeUrl = storefrontUrl(merchant.slug, merchant.storefront_base_url);
 
   const copyUrl = async () => {
     await navigator.clipboard.writeText(storeUrl);
@@ -68,6 +71,9 @@ export function Dashboard() {
               <ExternalLink size={16} />
             </Link>
           </div>
+          <button type="button" onClick={() => setShareOpen(true)} className="btn-primary mt-3 w-full">
+            <Share2 size={16} /> Compartilhar vitrine com clientes
+          </button>
           <p className="mt-2 text-[11px] text-gray-400">{copied ? 'Link copiado!' : 'Funciona no celular, Android, iOS e Desktop.'}</p>
           <button type="button" onClick={() => void toggleOpen()} className={`mt-4 w-full rounded-xl px-4 py-2.5 text-sm font-bold ${merchant.is_open ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>
             Loja {merchant.is_open ? 'ABERTA — toque para fechar' : 'FECHADA — toque para abrir'}
@@ -102,6 +108,7 @@ export function Dashboard() {
           </ul>
         )}
       </section>
+      <ShareStoreModal merchant={merchant} open={shareOpen} onClose={() => setShareOpen(false)} />
     </AppShell>
   );
 }

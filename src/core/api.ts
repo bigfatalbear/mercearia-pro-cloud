@@ -22,6 +22,15 @@ export async function getMerchant(userId: string): Promise<Merchant | null> {
   return (data as Merchant | null) ?? null;
 }
 
+export async function checkSlugAvailable(slug: string, merchantId: string): Promise<boolean> {
+  const { data, error } = await supabase.rpc('check_slug_available', {
+    p_slug: slug,
+    p_merchant: merchantId,
+  });
+  if (error) throw error;
+  return Boolean(data);
+}
+
 export async function updateMerchant(id: string, patch: Partial<Merchant>): Promise<Merchant> {
   const { data, error } = await supabase.from('merchants').update(patch).eq('id', id).select('*').single();
   if (error) throw error;

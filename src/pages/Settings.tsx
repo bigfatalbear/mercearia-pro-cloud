@@ -1,12 +1,15 @@
 /** Mercearia Pro Cloud · configurações da loja (pagamento e marca) · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useEffect, useState, type FormEvent } from 'react';
-import { BadgeCheck, CreditCard, KeyRound, Palette, Store } from 'lucide-react';
+import { BadgeCheck, CreditCard, KeyRound, Link2, Palette, Share2, Store } from 'lucide-react';
 import { AppShell } from '@/components/Shell';
+import { ShareStoreModal } from '@/components/ShareStoreModal';
 import { Loading } from '@/components/ui';
-import { updateMerchant } from '@/core/api';
+import { checkSlugAvailable, updateMerchant } from '@/core/api';
 import { CATALOG_ITEM_LABELS } from '@/core/config';
 import { useAuth, useMerchant } from '@/core/hooks';
+import { storefrontUrl } from '@/core/links';
 import type { Niche } from '@/core/types';
+import { slugify } from '@/core/utils';
 import { NICHE_LABELS } from '@/core/config';
 
 export function Settings() {
@@ -19,6 +22,11 @@ export function Settings() {
   const [catalogLabel, setCatalogLabel] = useState<(typeof CATALOG_ITEM_LABELS)[number]>('produto');
   const [infiniteTag, setInfiniteTag] = useState('');
   const [apiKey, setApiKey] = useState('');
+  const [slug, setSlug] = useState('');
+  const [slugAvailable, setSlugAvailable] = useState<boolean | null>(null);
+  const [shareMessage, setShareMessage] = useState('');
+  const [baseUrl, setBaseUrl] = useState('');
+  const [shareOpen, setShareOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
 
@@ -31,11 +39,36 @@ export function Settings() {
     setCatalogLabel(merchant.catalog_item_label ?? 'produto');
     setInfiniteTag(merchant.infinite_tag);
     setApiKey(merchant.infinite_api_key ?? '');
+    setSlug(merchant.slug);
+    setShareMessage(merchant.share_message ?? '');
+    setBaseUrl(merchant.storefront_base_url ?? '');
   }, [merchant]);
+
+  useEffect(() => {
+    if (!merchant || !slug) return;
+    let active = true;
+    const timer = window.setTimeout(() => {
+      void checkSlugAvailable(slugify(slug), merchant.id)
+        .then((ok) => {
+          if (active) setSlugAvailable(ok);
+        })
+        .catch(() => {
+          if (active) setSlugAvailable(null);
+        });
+    }, 300);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [slug, merchant]);
 
   const save = async (event: FormEvent) => {
     event.preventDefault();
     if (!merchant) return;
+    if (slugAvailable === false) {
+      setMessage('Esse endereço já está em uso. Escolha outro para a sua vitrine.');
+      return;
+    }
     setBusy(true);
     setMessage('');
     try {
@@ -45,6 +78,9 @@ export function Settings() {
         whatsapp: whatsapp.trim(),
         niche,
         catalog_item_label: catalogLabel,
+        slug: slugify(slug),
+        share_message: shareMessage.trim() || null,
+        storefront_base_url: baseUrl.trim() || null,
         infinite_tag: infiniteTag.trim(),
         infinite_api_key: apiKey.trim() || null,
         payment_configured_at: new Date().toISOString(),
@@ -120,6 +156,36 @@ export function Settings() {
           </div>
         </section>
 
+        <section className="card lg:col-span-2">
+          <h2 className="flex items-center gap-2 font-bold text-gray-900"><Link2 size={18} className="text-brand-primary" /> Link personalizado da vitrine</h2>
+          <p className="mt-1 text-xs text-gray-500">Escolha o endereço da sua loja e envie o link aos clientes. Cada comerciante tem o seu.</p>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <label className="block">
+              <span className="label">Endereço da loja (slug)</span>
+              <input className="input" required value={slug} onChange={(e) => { const next = slugify(e.target.value); setSlug(next); setSlugAvailable(null); }} placeholder="minha-loja" />
+              <p className={`mt-1 text-[11px] font-semibold ${slugAvailable === false ? 'text-red-600' : slugAvailable === true ? 'text-emerald-600' : 'text-gray-400'}`}>
+                {slugAvailable === false ? 'Endereço já em uso' : slugAvailable === true ? 'Endereço disponível' : 'Verificando disponibilidade…'}
+              </p>
+            </label>
+            <label className="block">
+              <span className="label">Domínio próprio (opcional)</span>
+              <input className="input" value={baseUrl} onChange={(e) => setBaseUrl(e.target.value)} placeholder="https://minhaloja.com" />
+              <p className="mt-1 text-[11px] text-gray-400">Deixe vazio para usar o endereço da plataforma. Preparado para domínio/subdomínio próprio.</p>
+            </label>
+          </div>
+          <div className="mt-4 rounded-xl bg-gray-50 p-3 text-[11px]">
+            <span className="font-bold text-gray-500">Link dos clientes:</span>{' '}
+            <span className="break-all text-gray-700">{storefrontUrl(slugify(slug), baseUrl)}</span>
+          </div>
+          <label className="mt-4 block">
+            <span className="label">Mensagem ao compartilhar no WhatsApp</span>
+            <textarea className="input" rows={2} value={shareMessage} onChange={(e) => setShareMessage(e.target.value)} placeholder="Olá! Confira a vitrine da Minha Loja: " />
+          </label>
+          <button type="button" onClick={() => setShareOpen(true)} className="btn-ghost mt-3">
+            <Share2 size={16} /> Copiar link, WhatsApp e QR Code
+          </button>
+        </section>
+
         <div className="lg:col-span-2">
           {message && <p className="mb-3 rounded-xl bg-emerald-50 p-3 text-sm font-semibold text-emerald-800">{message}</p>}
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -130,6 +196,7 @@ export function Settings() {
           </div>
         </div>
       </form>
+      <ShareStoreModal merchant={merchant} open={shareOpen} onClose={() => setShareOpen(false)} />
     </AppShell>
   );
 }

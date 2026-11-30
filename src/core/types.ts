@@ -45,6 +45,8 @@ export interface Merchant {
   infinite_tag: string;
   infinite_api_key: string | null;
   payment_configured_at: string | null;
+  share_message: string | null;
+  storefront_base_url: string | null;
   niche: Niche | null;
   primary_color: string;
   accent_color: string;
