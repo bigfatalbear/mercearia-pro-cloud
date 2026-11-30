@@ -53,6 +53,22 @@ na conta dele. A API Key da plataforma é usada somente nas cobranças de licen�
 O webhook também consulta `payment_check` com a credencial do lojista correspondente.
 A vitrine pública nunca expõe `infinite_tag` nem `infinite_api_key`.
 
+## Subdomínio próprio por lojista (Cloudflare Pages — grátis)
+
+Com o API Token da Cloudflare (Workers/Pages) configurado em `.env.local`:
+
+```bash
+npm run build
+npm run provision:subdomain -- --all          # todos os lojistas
+npm run provision:subdomain -- meu-slug       # um lojista
+```
+
+O script cria o projeto `mercearia-<slug>`, faz o upload direto do `dist` e grava
+`storefront_base_url = https://mercearia-<slug>.pages.dev` no lojista. Ao abrir esse
+endereço, o app resolve o slug pelo hostname (RPC `resolve_store_by_hostname`) e abre a
+vitrine correspondente, sem exigir domínio pago. Para domínio próprio, basta informar a
+URL base em Configurações e apontar o DNS para o projeto Pages (ou Worker).
+
 ## Taxa de entrega por região
 
 Cada lojista configura em `#/configuracoes` pelo menos 10 regiões com nome, preço e

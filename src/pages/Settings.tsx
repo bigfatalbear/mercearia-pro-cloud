@@ -4,7 +4,7 @@ import { BadgeCheck, CreditCard, KeyRound, Link2, MapPin, Palette, Plus, Share2,
 import { AppShell } from '@/components/Shell';
 import { ShareStoreModal } from '@/components/ShareStoreModal';
 import { Loading } from '@/components/ui';
-import { checkSlugAvailable, updateMerchant } from '@/core/api';
+import { checkSlugAvailable, provisionSubdomain, updateMerchant } from '@/core/api';
 import { CATALOG_ITEM_LABELS, DEFAULT_DELIVERY_REGIONS } from '@/core/config';
 import { useAuth, useMerchant } from '@/core/hooks';
 import { storefrontUrl } from '@/core/links';
@@ -30,6 +30,7 @@ export function Settings() {
     DEFAULT_DELIVERY_REGIONS.map((name) => ({ name, fee_cents: 0, active: false })),
   );
   const [shareOpen, setShareOpen] = useState(false);
+  const [provisioning, setProvisioning] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
 
@@ -98,6 +99,22 @@ export function Settings() {
       setMessage(err instanceof Error ? err.message : 'Falha ao salvar configurações.');
     } finally {
       setBusy(false);
+    }
+  };
+
+  const activateSubdomain = async () => {
+    if (!merchant) return;
+    setProvisioning(true);
+    setMessage('');
+    try {
+      const result = await provisionSubdomain(merchant.id);
+      await refresh();
+      setBaseUrl(result.url);
+      setMessage(result.message || `Subdomínio ativado: ${result.url}`);
+    } catch (err) {
+      setMessage(err instanceof Error ? err.message : 'Falha ao criar subdomínio.');
+    } finally {
+      setProvisioning(false);
     }
   };
 
@@ -188,9 +205,14 @@ export function Settings() {
             <span className="label">Mensagem ao compartilhar no WhatsApp</span>
             <textarea className="input" rows={2} value={shareMessage} onChange={(e) => setShareMessage(e.target.value)} placeholder="Olá! Confira a vitrine da Minha Loja: " />
           </label>
-          <button type="button" onClick={() => setShareOpen(true)} className="btn-ghost mt-3">
-            <Share2 size={16} /> Copiar link, WhatsApp e QR Code
-          </button>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button type="button" onClick={() => setShareOpen(true)} className="btn-ghost">
+              <Share2 size={16} /> Copiar link, WhatsApp e QR Code
+            </button>
+            <button type="button" onClick={() => void activateSubdomain()} disabled={provisioning} className="btn-primary">
+              {provisioning ? 'Criando subdomínio…' : 'Ativar subdomínio grátis (.pages.dev)'}
+            </button>
+          </div>
         </section>
 
         <section className="card lg:col-span-2">

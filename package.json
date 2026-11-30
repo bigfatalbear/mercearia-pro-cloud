@@ -9,6 +9,7 @@
     "build": "tsc -b && vite build",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
+    "provision:subdomain": "node scripts/provision-store-subdomain.mjs",
     "electron:dev": "electron .",
     "electron:build": "electron-builder --win nsis"
   },

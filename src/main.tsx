@@ -2,7 +2,21 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import { resolveStoreByHostname } from './core/api';
 import './styles.css';
+
+/** Em subdomínio próprio, abre a vitrine da loja correspondente ao hostname. */
+async function resolveStorefront(): Promise<void> {
+  if (window.location.hash) return;
+  const host = window.location.hostname;
+  if (!host || host.endsWith('github.io') || host === 'localhost' || host.endsWith('.localhost')) return;
+  let slug = await resolveStoreByHostname(host).catch(() => null);
+  if (!slug) {
+    const match = host.match(/^mercearia-(.+)\.pages\.dev$/);
+    if (match) slug = match[1];
+  }
+  if (slug) window.location.hash = `#/loja/${slug}`;
+}
 
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
@@ -33,13 +47,14 @@ async function patchManifest() {
   }
 }
 
-if (!window.location.hash) window.location.hash = '#/';
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
-
-registerServiceWorker();
-void patchManifest();
-window.addEventListener('hashchange', () => void patchManifest());
+void resolveStorefront().finally(() => {
+  if (!window.location.hash) window.location.hash = '#/';
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+  registerServiceWorker();
+  void patchManifest();
+  window.addEventListener('hashchange', () => void patchManifest());
+});

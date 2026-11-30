@@ -22,6 +22,12 @@ export async function getMerchant(userId: string): Promise<Merchant | null> {
   return (data as Merchant | null) ?? null;
 }
 
+export async function resolveStoreByHostname(hostname: string): Promise<string | null> {
+  const { data, error } = await supabase.rpc('resolve_store_by_hostname', { p_hostname: hostname });
+  if (error) throw error;
+  return (data as string | null) ?? null;
+}
+
 export async function checkSlugAvailable(slug: string, merchantId: string): Promise<boolean> {
   const { data, error } = await supabase.rpc('check_slug_available', {
     p_slug: slug,
@@ -142,6 +148,14 @@ export async function reserveOrder(payload: ReserveOrderPayload): Promise<Reserv
 export interface CheckoutResult {
   url: string;
   order_nsu: string;
+}
+
+export async function provisionSubdomain(merchantId: string): Promise<{ url: string; message: string }> {
+  const { data, error } = await supabase.functions.invoke('provision-subdomain', {
+    body: { merchantId },
+  });
+  if (error) throw error;
+  return data as { url: string; message: string };
 }
 
 export async function createCheckout(body: {
