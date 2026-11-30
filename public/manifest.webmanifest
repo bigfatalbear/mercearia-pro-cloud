@@ -1,0 +1,71 @@
+{
+  "id": "./",
+  "name": "Mercearia Pro Cloud",
+  "short_name": "MerceariaPro",
+  "description": "Vitrine digital, estoque em tempo real e checkout InfinitePay para comércios locais. Funciona offline: catálogo e dados salvos no dispositivo.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "theme_color": "#16a34a",
+  "background_color": "#ffffff",
+  "categories": ["business", "shopping", "productivity"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Painel",
+      "short_name": "Painel",
+      "description": "Abrir o painel administrativo",
+      "url": "./#/painel",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Vitrine",
+      "short_name": "Vitrine",
+      "description": "Abrir a vitrine de demonstração",
+      "url": "./#/loja/demo",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "x-system-signature": "2dfce9de-de4b-57ae-a291-a170c20195cd"
+}

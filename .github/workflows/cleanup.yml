@@ -1,0 +1,17 @@
+name: Libera reservas expiradas (a cada 5 min)
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chamar Edge Function
+        run: |
+          curl -sS --fail-with-body -X POST \
+            -H "x-admin-secret: ${{ secrets.CRON_ADMIN_SECRET }}" \
+            -H "Content-Type: application/json" \
+            "https://qjyhapffwdwagkpizlhc.supabase.co/functions/v1/release-reservations"
