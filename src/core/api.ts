@@ -150,6 +150,22 @@ export interface CheckoutResult {
   order_nsu: string;
 }
 
+export async function verifyPayment(params: {
+  orderNsu: string;
+  transactionNsu?: string | null;
+  slug?: string | null;
+}): Promise<{ success: boolean; paid: boolean; activated?: boolean; already_confirmed?: boolean }> {
+  const { data, error } = await supabase.functions.invoke('verify-payment', {
+    body: {
+      orderNsu: params.orderNsu,
+      transactionNsu: params.transactionNsu ?? null,
+      slug: params.slug ?? null,
+    },
+  });
+  if (error) throw error;
+  return data as { success: boolean; paid: boolean; activated?: boolean; already_confirmed?: boolean };
+}
+
 export async function provisionSubdomain(merchantId: string): Promise<{ url: string; message: string }> {
   const { data, error } = await supabase.functions.invoke('provision-subdomain', {
     body: { merchantId },

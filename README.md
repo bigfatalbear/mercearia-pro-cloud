@@ -118,6 +118,7 @@ Detalhes e testes com `curl`: `supabase/functions/README.md`.
 A limpeza de reservas expiradas é agendada por `.github/workflows/cleanup.yml` (a cada 5 minutos) — não usa `pg_cron`.
 
 > InfinitePay não possui sandbox nem assinatura de webhook: o teste é uma cobrança real de valor baixo e a confirmação usa `payment_check` com o `order_nsu`.
+> Além do webhook, as telas de renovação e de acompanhamento do pedido chamam a Edge Function `verify-payment` no retorno do checkout, garantindo a ativação mesmo se o webhook não for entregue.
 
 ## Fluxo de pedido
 

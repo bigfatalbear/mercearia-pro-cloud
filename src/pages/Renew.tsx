@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Check, Crown, ExternalLink } from 'lucide-react';
 import { AppShell } from '@/components/Shell';
 import { Loading } from '@/components/ui';
-import { createCheckout, listLicensePayments } from '@/core/api';
+import { createCheckout, listLicensePayments, verifyPayment } from '@/core/api';
 import { LICENSE_ANNUAL_CENTS, LICENSE_MONTHLY_CENTS } from '@/core/config';
 import { useAuth, useMerchant } from '@/core/hooks';
 import { useRoute } from '@/core/router';
@@ -24,9 +24,29 @@ export function Renew() {
   }, [merchant]);
 
   useEffect(() => {
-    if (!merchant || !route.query.get('order_nsu')) return;
-    const timer = window.setInterval(() => void refresh(), 4000);
-    return () => window.clearInterval(timer);
+    const nsu = route.query.get('order_nsu');
+    if (!merchant || !nsu) return;
+    let active = true;
+    let timer: number | undefined;
+    const check = async () => {
+      try {
+        const result = await verifyPayment({
+          orderNsu: nsu,
+          transactionNsu: route.query.get('transaction_nsu'),
+          slug: route.query.get('slug'),
+        });
+        await refresh();
+        if (result.paid) return;
+      } catch {
+        /* pagamento pode ainda não ter sido processado */
+      }
+      if (active) timer = window.setTimeout(() => void check(), 5000);
+    };
+    void check();
+    return () => {
+      active = false;
+      if (timer) window.clearTimeout(timer);
+    };
   }, [merchant, refresh, route.hash]);
 
   const activate = async (plan: 'monthly' | 'annual') => {

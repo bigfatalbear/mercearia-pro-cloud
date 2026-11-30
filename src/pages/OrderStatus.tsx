@@ -2,8 +2,8 @@
 import { useEffect, useState } from 'react';
 import { Check, Clock, PackageCheck, Truck } from 'lucide-react';
 import { EmptyState, Loading } from '@/components/ui';
-import { getOrderStatus } from '@/core/api';
-import { Link } from '@/core/router';
+import { getOrderStatus, verifyPayment } from '@/core/api';
+import { Link, useRoute } from '@/core/router';
 import { classNames, formatBRL } from '@/core/utils';
 
 interface StatusData {
@@ -23,6 +23,7 @@ const STEPS = [
 export function OrderStatus({ nsu }: { nsu: string }) {
   const [data, setData] = useState<StatusData | null>(null);
   const [loading, setLoading] = useState(true);
+  const route = useRoute();
 
   useEffect(() => {
     let active = true;
@@ -34,13 +35,19 @@ export function OrderStatus({ nsu }: { nsu: string }) {
         if (active) setLoading(false);
       }
     };
-    void fetchStatus();
+    void verifyPayment({
+      orderNsu: nsu,
+      transactionNsu: route.query.get('transaction_nsu'),
+      slug: route.query.get('slug'),
+    })
+      .then(() => fetchStatus())
+      .catch(() => undefined);
     const timer = window.setInterval(() => void fetchStatus(), 5000);
     return () => {
       active = false;
       window.clearInterval(timer);
     };
-  }, [nsu]);
+  }, [nsu, route.hash]);
 
   if (loading && !data) return <Loading label="Buscando pedido…" />;
   if (!data) return <div className="mx-auto max-w-md p-6"><EmptyState title="Pedido não encontrado" description="Confira o número do pedido." /></div>;
