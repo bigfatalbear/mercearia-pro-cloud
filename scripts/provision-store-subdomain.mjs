@@ -126,29 +126,17 @@ async function provision(slug, merchantId) {
     }
   }
 
-  const uploadToken = await cf(
-    `/accounts/${account}/pages/projects/${projectName}/upload-token`,
-  );
   const files = await walk(distDir);
   if (files.length === 0) throw new Error('Pasta dist vazia. Rode npm run build antes.');
 
-  const assets = [];
+  const assetsByHash = new Map();
   const manifest = {};
   for (const file of files) {
     const buffer = await readFile(file);
-    const key = createHash('sha256').update(buffer).digest('hex');
+    const key = createHash('md5').update(buffer).digest('hex');
     const relative = path.relative(distDir, file).split(path.sep).join('/');
-    assets.push({ base64: true, key, metadata: { contentType: contentType(file) }, value: buffer.toString('base64') });
+    assetsByHash.set(key, { buffer, contentType: contentType(file) });
     manifest[`/${relative}`] = key;
-  }
-
-  const uploadResponse = await fetch(`${cfApi}/pages/assets/upload`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${uploadToken.jwt}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(assets),
-  });
-  if (!uploadResponse.ok) {
-    throw new Error(`Falha no upload de assets: ${(await uploadResponse.text()).slice(0, 300)}`);
   }
 
   const form = new FormData();
@@ -158,6 +146,38 @@ async function provision(slug, merchantId) {
     method: 'POST',
     body: form,
   });
+
+  const uploadUrls = deployment?.file_upload_urls || {};
+  const entries = Object.entries(uploadUrls);
+  if (entries.length > 0) {
+    await Promise.all(
+      entries.map(async ([hash, url]) => {
+        const asset = assetsByHash.get(hash);
+        if (!asset) return;
+        const response = await fetch(String(url), {
+          method: 'PUT',
+          body: asset.buffer,
+          headers: { 'Content-Type': asset.contentType },
+        });
+        if (!response.ok) throw new Error(`Falha no upload de ${hash}: HTTP ${response.status}`);
+      }),
+    );
+  } else {
+    // Fallback: asset store com JWT do projeto.
+    const uploadToken = await cf(`/accounts/${account}/pages/projects/${projectName}/upload-token`);
+    const payload = [...assetsByHash.entries()].map(([key, asset]) => ({
+      base64: true,
+      key,
+      metadata: { contentType: asset.contentType },
+      value: asset.buffer.toString('base64'),
+    }));
+    const response = await fetch(`${cfApi}/pages/assets/upload`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${uploadToken.jwt}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!response.ok) throw new Error(`Falha no upload de assets: ${(await response.text()).slice(0, 300)}`);
+  }
 
   const baseUrl = `https://${project.subdomain || `${projectName}.pages.dev`}`;
   await saveBaseUrl(merchantId, baseUrl);
