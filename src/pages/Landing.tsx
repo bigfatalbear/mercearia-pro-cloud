@@ -2,11 +2,13 @@
 import { ArrowRight, Boxes, MapPin, MessageCircle, Smartphone, Store, Zap } from 'lucide-react';
 import { Link } from '@/core/router';
 import { SupportButton } from '@/components/SupportButton';
-import { SYSTEM_NAME } from '@/core/config';
+import {
+  LEGACY_STATEMENT,
+  SUPPORT_NAME,
+  SUPPORT_WHATSAPP,
+  SYSTEM_NAME,
+} from '@/core/config';
 import { whatsappLink } from '@/core/utils';
-
-const SUPPORT_NAME = 'FABIO.TEC';
-const SUPPORT_WHATSAPP = '71999383974';
 
 const FEATURES = [
   { icon: Store, title: 'Vitrine digital', text: 'Catálogo de produtos ou serviços, busca, ofertas e pedido pelo celular.' },
@@ -51,6 +53,14 @@ export function Landing() {
               Explorar uma vitrine
             </Link>
           </div>
+        </section>
+
+        <section className="mt-12 rounded-3xl border-2 border-amber-300 bg-gradient-to-r from-amber-50 via-white to-emerald-50 px-6 py-8 text-center shadow-card">
+          <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-amber-600">Legado & Princípio</p>
+          <h2 className="mx-auto mt-3 max-w-4xl text-lg font-black uppercase leading-relaxed tracking-wide text-gray-900 sm:text-2xl">
+            {LEGACY_STATEMENT}
+          </h2>
+          <p className="mt-4 text-xs font-semibold text-gray-500">— Fabio Silva dos Anjos</p>
         </section>
 
         <section className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

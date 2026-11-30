@@ -4,6 +4,13 @@
  */
 export const SYSTEM_SIGNATURE_UUID = '2dfce9de-de4b-57ae-a291-a170c20195cd' as const;
 
+/** Frase em destaque — legado da família. Reaproveitar em projetos futuros. */
+export const LEGACY_STATEMENT =
+  'DEUS ACIMA DE TUDO, FAMILIA EM PRIMEIRO LUGAR, EM HOMENAGEM A SR. FLAVIO DOS ANJOS O LEGADO QUE PERMANECE O TRABALHO QUE DIGNIFICA O HOMEN.' as const;
+
+export const SUPPORT_NAME = 'FABIO.TEC' as const;
+export const SUPPORT_WHATSAPP = '71999383974' as const;
+
 export const SYSTEM_NAME = 'Mercearia Pro Cloud' as const;
 export const SUPPORT_BUTTON_LABEL = 'ajude o desenvolvedor' as const;
 export const PIX_COPIA_COLA =

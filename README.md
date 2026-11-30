@@ -6,6 +6,13 @@ Checkout Integrado InfinitePay. Cada lojista configura a própria InfiniteTag/AP
 e personaliza marca, nome do estabelecimento e o rótulo do catálogo (produto, serviço, item ou peça).
 
 **Assinatura de propriedade (UUID v5):** `2dfce9de-de4b-57ae-a291-a170c20195cd`
+## Legado e princípio (presente em todas as telas iniciais e em projetos futuros)
+
+> DEUS ACIMA DE TUDO, FAMILIA EM PRIMEIRO LUGAR, EM HOMENAGEM A SR. FLAVIO DOS ANJOS O LEGADO QUE PERMANECE O TRABALHO QUE DIGNIFICA O HOMEN.
+
+Registro permanente em `/home/fabio/Área de trabalho/PRINCIPIOS_E_LEGADO.md` e na constante `LEGACY_STATEMENT` em `src/core/config.ts`.
+Suporte técnico: **FABIO.TEC** · WhatsApp **71999383974**.
+
 **Repositório:** https://github.com/bigfatalbear/mercearia-pro-cloud
 **PWA:** https://bigfatalbear.github.io/mercearia-pro-cloud/
 
