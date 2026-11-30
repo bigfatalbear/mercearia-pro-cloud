@@ -1,5 +1,5 @@
 -- =============================================================================
--- Mercearia Pro Cloud — seed
+-- BEARTEC COMERCIO PRO CLOUD — seed
 -- Assinatura do sistema (UUID v5): 2dfce9de-de4b-57ae-a291-a170c20195cd
 -- Project ref Supabase: qjyhapffwdwagkpizlhc
 -- Aplicar DEPOIS de migrations/0001_init.sql.

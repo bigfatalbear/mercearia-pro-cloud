@@ -1,5 +1,5 @@
 -- =============================================================================
--- Mercearia Pro Cloud — migration 0004
+-- BEARTEC COMERCIO PRO CLOUD — migration 0004
 -- Assinatura do sistema (UUID v5): 2dfce9de-de4b-57ae-a291-a170c20195cd
 --
 -- Taxa de entrega por região (mínimo de 10 opções configuráveis pelo lojista).

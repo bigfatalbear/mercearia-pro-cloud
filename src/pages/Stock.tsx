@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · ajuste rápido de estoque em tempo real · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · ajuste rápido de estoque em tempo real · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useEffect, useState } from 'react';
 import { Minus, Plus, Radio, Search } from 'lucide-react';
 import { AppShell } from '@/components/Shell';

@@ -1,4 +1,4 @@
-# Mercearia Pro Cloud
+# BEARTEC COMERCIO PRO CLOUD
 
 SaaS multi-lojista para comércio em geral (lojas, mercearias, moda, saúde, serviços,
 educação, beleza, autos e imobiliárias): vitrine digital, estoque em tempo real e

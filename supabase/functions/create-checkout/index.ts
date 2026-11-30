@@ -1,5 +1,5 @@
 /**
- * Mercearia Pro Cloud — Edge Function: create-checkout
+ * BEARTEC COMERCIO PRO CLOUD — Edge Function: create-checkout
  * Assinatura do sistema: 2dfce9de-de4b-57ae-a291-a170c20195cd
  * Projeto Supabase: qjyhapffwdwagkpizlhc
  *
@@ -86,8 +86,8 @@ async function handleLicense(
 
   const amountCents = plan === 'annual' ? LICENSE_ANNUAL_CENTS : LICENSE_MONTHLY_CENTS;
   const description = plan === 'annual'
-    ? 'Licença anual da plataforma Mercearia Pro Cloud'
-    : 'Licença mensal da plataforma Mercearia Pro Cloud';
+    ? 'Licença anual da plataforma BEARTEC COMERCIO PRO CLOUD'
+    : 'Licença mensal da plataforma BEARTEC COMERCIO PRO CLOUD';
   const orderNsu = `LIC-${merchantId}-${Date.now()}`;
 
   const { error: insertError } = await supabase.from('license_payments').insert({

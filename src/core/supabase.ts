@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · cliente Supabase · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · cliente Supabase · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { createClient } from '@supabase/supabase-js';
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from './config';
 

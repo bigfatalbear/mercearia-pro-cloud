@@ -1,4 +1,4 @@
-# Mercearia Pro Cloud — camada de banco de dados (Supabase)
+# BEARTEC COMERCIO PRO CLOUD — camada de banco de dados (Supabase)
 
 SaaS multi-lojista com vitrine digital, estoque em tempo real e checkout integrado.
 

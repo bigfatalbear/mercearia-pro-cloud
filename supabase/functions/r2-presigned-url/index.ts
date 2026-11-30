@@ -1,5 +1,5 @@
 /**
- * Mercearia Pro Cloud — Edge Function: r2-presigned-url
+ * BEARTEC COMERCIO PRO CLOUD — Edge Function: r2-presigned-url
  * Assinatura do sistema: 2dfce9de-de4b-57ae-a291-a170c20195cd
  * Projeto Supabase: qjyhapffwdwagkpizlhc
  *

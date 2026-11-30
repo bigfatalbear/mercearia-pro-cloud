@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · renovação de licença via InfinitePay da plataforma · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · renovação de licença via InfinitePay da plataforma · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useEffect, useState } from 'react';
 import { Check, Crown, ExternalLink } from 'lucide-react';
 import { AppShell } from '@/components/Shell';

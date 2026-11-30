@@ -1,5 +1,5 @@
 /**
- * Mercearia Pro Cloud — provisiona subdomínio Pages por lojista.
+ * BEARTEC COMERCIO PRO CLOUD — provisiona subdomínio Pages por lojista.
  * Assinatura do sistema: 2dfce9de-de4b-57ae-a291-a170c20195cd
  *
  * Uso:

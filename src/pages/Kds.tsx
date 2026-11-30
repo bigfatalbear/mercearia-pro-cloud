@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · painel de separação (KDS) e expedição · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · painel de separação (KDS) e expedição · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BellRing, Check, CheckCheck, Clock, MessageCircle, Truck } from 'lucide-react';
 import { AppShell } from '@/components/Shell';

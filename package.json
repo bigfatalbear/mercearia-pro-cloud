@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Mercearia Pro Cloud - SaaS multi-lojista com vitrine digital, estoque realtime e Checkout Integrado InfinitePay",
+  "description": "BEARTEC COMERCIO PRO CLOUD - SaaS multi-lojista com vitrine digital, estoque realtime e Checkout Integrado InfinitePay",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -36,7 +36,7 @@
   },
   "build": {
     "appId": "com.merceariaprocloud.desktop",
-    "productName": "Mercearia Pro Cloud",
+    "productName": "BEARTEC COMERCIO PRO CLOUD",
     "directories": {
       "output": "dist-electron"
     },
@@ -51,7 +51,7 @@
     "nsis": {
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Mercearia Pro Cloud"
+      "shortcutName": "BEARTEC COMERCIO PRO CLOUD"
     },
     "extraResources": [
       {

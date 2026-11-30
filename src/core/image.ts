@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · compressão WebP no navegador + upload R2 · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · compressão WebP no navegador + upload R2 · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { supabase } from './supabase';
 
 export interface UploadResult {

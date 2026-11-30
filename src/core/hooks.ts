@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · hooks de sessão e perfil · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · hooks de sessão e perfil · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useCallback, useEffect, useState } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
 import { getMerchant } from './api';

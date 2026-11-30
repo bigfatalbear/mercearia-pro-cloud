@@ -1,5 +1,5 @@
 -- =============================================================================
--- Mercearia Pro Cloud — migration 0005
+-- BEARTEC COMERCIO PRO CLOUD — migration 0005
 -- Assinatura do sistema (UUID v5): 2dfce9de-de4b-57ae-a291-a170c20195cd
 --
 -- Resolve o slug da loja a partir do hostname (subdomínio pages.dev ou domínio

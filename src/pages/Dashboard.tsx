@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · painel do lojista · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · painel do lojista · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useEffect, useState } from 'react';
 import { Boxes, ClipboardList, Copy, ExternalLink, Package, Share2, Store as StoreIcon } from 'lucide-react';
 import { AppShell } from '@/components/Shell';

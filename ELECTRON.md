@@ -1,4 +1,4 @@
-# Mercearia Pro Cloud — PWA e aplicativo desktop (Electron)
+# BEARTEC COMERCIO PRO CLOUD — PWA e aplicativo desktop (Electron)
 
 Assinatura de propriedade (UUID v5): `2dfce9de-de4b-57ae-a291-a170c20195cd`
 
@@ -43,7 +43,7 @@ Detalhes importantes:
 
 - **Android (Chrome):** abra a URL → menu ⋮ → *Instalar aplicativo*.
 - **iOS (Safari):** abra a URL → botão *Compartilhar* → *Adicionar à Tela de Início*.
-- **Desktop (Chrome/Edge):** clique no ícone de instalação na barra de endereço ou em *Instalar Mercearia Pro Cloud* no menu do navegador.
+- **Desktop (Chrome/Edge):** clique no ícone de instalação na barra de endereço ou em *Instalar BEARTEC COMERCIO PRO CLOUD* no menu do navegador.
 
 O `public/sw.js` usa o cache versionado `mercearia-pro-cloud-v1` e precarrega `./`, `./index.html`, `./manifest.webmanifest`, `./icon.svg` e `./offline.html`. Ao publicar uma nova versão, incrementar o sufixo `_v1` no `CACHE_NAME` invalida os caches antigos. O app também escuta a mensagem `SKIP_WAITING` para ativar atualizações imediatamente.
 
@@ -90,9 +90,9 @@ O script `electron:build` roda `electron-builder --win nsis`. O instalador `.exe
 Configuração relevante em `package.json`:
 
 - `appId`: `com.merceariaprocloud.desktop`
-- `productName`: `Mercearia Pro Cloud`
+- `productName`: `BEARTEC COMERCIO PRO CLOUD`
 - `win.icon`: `public/icon-512.png` (gerado a partir de `public/icon.svg`)
-- `nsis.createDesktopShortcut: true` → **o atalho da Área de Trabalho é criado pelo NSIS durante a instalação**, com o nome `Mercearia Pro Cloud`
+- `nsis.createDesktopShortcut: true` → **o atalho da Área de Trabalho é criado pelo NSIS durante a instalação**, com o nome `BEARTEC COMERCIO PRO CLOUD`
 - `nsis.createStartMenuShortcut: true` → também cria entrada no menu Iniciar
 - `extraResources`: copia a pasta `data/` para `resources/data`
 

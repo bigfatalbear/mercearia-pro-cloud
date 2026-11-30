@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · utilitários · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · utilitários · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 
 export function formatBRL(cents: number): string {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(cents / 100);

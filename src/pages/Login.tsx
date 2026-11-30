@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · login do lojista · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · login do lojista · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useState, type FormEvent } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { Link, navigate } from '@/core/router';

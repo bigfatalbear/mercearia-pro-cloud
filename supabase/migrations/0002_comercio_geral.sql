@@ -1,5 +1,5 @@
 -- =============================================================================
--- Mercearia Pro Cloud — migration 0002
+-- BEARTEC COMERCIO PRO CLOUD — migration 0002
 -- Assinatura do sistema (UUID v5): 2dfce9de-de4b-57ae-a291-a170c20195cd
 --
 -- 1) Credenciais InfinitePay por lojista (multitenant real de pagamentos).

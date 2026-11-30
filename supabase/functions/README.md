@@ -1,6 +1,6 @@
-<!-- Mercearia Pro Cloud — Edge Functions — Assinatura do sistema: 2dfce9de-de4b-57ae-a291-a170c20195cd — Projeto Supabase: qjyhapffwdwagkpizlhc -->
+<!-- BEARTEC COMERCIO PRO CLOUD — Edge Functions — Assinatura do sistema: 2dfce9de-de4b-57ae-a291-a170c20195cd — Projeto Supabase: qjyhapffwdwagkpizlhc -->
 
-# Edge Functions — Mercearia Pro Cloud
+# Edge Functions — BEARTEC COMERCIO PRO CLOUD
 
 Assinatura do sistema: `2dfce9de-de4b-57ae-a291-a170c20195cd` · Projeto Supabase: `qjyhapffwdwagkpizlhc` · URL: `https://qjyhapffwdwagkpizlhc.supabase.co`
 

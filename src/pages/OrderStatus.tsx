@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · acompanhamento do pedido · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · acompanhamento do pedido · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useEffect, useState } from 'react';
 import { Check, Clock, PackageCheck, Truck } from 'lucide-react';
 import { EmptyState, Loading } from '@/components/ui';

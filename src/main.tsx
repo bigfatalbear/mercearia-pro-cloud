@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · ponto de entrada PWA · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · ponto de entrada PWA · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
@@ -43,7 +43,7 @@ async function patchManifest() {
       : manifest.icons;
     const patched = {
       ...manifest,
-      name: storeName ? `${storeName} — Mercearia Pro Cloud` : manifest.name,
+      name: storeName ? `${storeName} — BEARTEC COMERCIO PRO CLOUD` : manifest.name,
       short_name: storeName ? storeName.slice(0, 16) : manifest.short_name,
       start_url: base,
       scope: base,

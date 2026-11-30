@@ -1,5 +1,5 @@
 /*
- * Mercearia Pro Cloud — Service Worker (PWA)
+ * BEARTEC COMERCIO PRO CLOUD — Service Worker (PWA)
  * Assinatura de propriedade (UUID v5): 2dfce9de-de4b-57ae-a291-a170c20195cd
  *
  * Cache versionado: mercearia-pro-cloud-v1

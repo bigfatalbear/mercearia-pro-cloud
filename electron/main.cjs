@@ -1,5 +1,5 @@
 /*
- * Mercearia Pro Cloud — Electron main process
+ * BEARTEC COMERCIO PRO CLOUD — Electron main process
  * Assinatura de propriedade (UUID v5): 2dfce9de-de4b-57ae-a291-a170c20195cd
  *
  * CommonJS. Em produção carrega dist/index.html via file://; em desenvolvimento
@@ -92,7 +92,7 @@ function createWindow() {
     height: 800,
     minWidth: 900,
     minHeight: 600,
-    title: 'Mercearia Pro Cloud',
+    title: 'BEARTEC COMERCIO PRO CLOUD',
     icon: resolveIconPath(),
     backgroundColor: '#ffffff',
     show: false,
@@ -122,7 +122,7 @@ function createWindow() {
 
   mainWindow.loadURL(resolveAppUrl()).catch((error) => {
     dialog.showErrorBox(
-      'Mercearia Pro Cloud',
+      'BEARTEC COMERCIO PRO CLOUD',
       'Não foi possível carregar a interface: ' + String(error && error.message ? error.message : error)
     );
   });
@@ -150,12 +150,12 @@ function buildMenu() {
       label: 'Ajuda',
       submenu: [
         {
-          label: 'Sobre o Mercearia Pro Cloud',
+          label: 'Sobre o BEARTEC COMERCIO PRO CLOUD',
           click: () => {
             dialog.showMessageBox({
               type: 'info',
               title: 'Sobre',
-              message: 'Mercearia Pro Cloud',
+              message: 'BEARTEC COMERCIO PRO CLOUD',
               detail:
                 'Versão ' + app.getVersion() +
                 '\nAssinatura de propriedade: ' + SYSTEM_SIGNATURE +

@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · roteador hash (#/loja/{slug}) · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · roteador hash (#/loja/{slug}) · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useEffect, useState, type AnchorHTMLAttributes, type ReactNode } from 'react';
 
 export interface Route {

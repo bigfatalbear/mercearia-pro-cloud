@@ -1,5 +1,5 @@
 /**
- * Mercearia Pro Cloud — Edge Functions — cliente Supabase (service role)
+ * BEARTEC COMERCIO PRO CLOUD — Edge Functions — cliente Supabase (service role)
  * Assinatura do sistema: 2dfce9de-de4b-57ae-a291-a170c20195cd
  * Projeto Supabase: qjyhapffwdwagkpizlhc
  *

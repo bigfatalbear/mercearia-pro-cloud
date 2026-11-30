@@ -1,5 +1,5 @@
 -- =============================================================================
--- Mercearia Pro Cloud — migration 0006
+-- BEARTEC COMERCIO PRO CLOUD — migration 0006
 -- Assinatura do sistema (UUID v5): 2dfce9de-de4b-57ae-a291-a170c20195cd
 --
 -- O lojista precisa consultar o histórico/status dos próprios pagamentos de

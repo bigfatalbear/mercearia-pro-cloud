@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · camada de acesso a dados · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · camada de acesso a dados · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { supabase } from './supabase';
 import type {
   Category,

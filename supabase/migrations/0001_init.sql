@@ -1,5 +1,5 @@
 -- =============================================================================
--- Mercearia Pro Cloud — migração inicial (schema public / PostgreSQL 17)
+-- BEARTEC COMERCIO PRO CLOUD — migração inicial (schema public / PostgreSQL 17)
 -- Assinatura do sistema (UUID v5): 2dfce9de-de4b-57ae-a291-a170c20195cd
 -- Project ref Supabase: qjyhapffwdwagkpizlhc
 -- -----------------------------------------------------------------------------
@@ -975,6 +975,6 @@ EXCEPTION WHEN duplicate_object THEN NULL;
 END $pub$;
 
 -- =============================================================================
--- Fim da migração 0001 — Mercearia Pro Cloud
+-- Fim da migração 0001 — BEARTEC COMERCIO PRO CLOUD
 -- Assinatura: 2dfce9de-de4b-57ae-a291-a170c20195cd
 -- =============================================================================

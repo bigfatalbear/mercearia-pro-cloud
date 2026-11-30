@@ -1,5 +1,5 @@
 /**
- * Mercearia Pro Cloud — Edge Function: provision-subdomain
+ * BEARTEC COMERCIO PRO CLOUD — Edge Function: provision-subdomain
  * Assinatura do sistema: 2dfce9de-de4b-57ae-a291-a170c20195cd
  *
  * Cria o projeto Cloudflare Pages do lojista (subdomínio *.pages.dev gratuito)

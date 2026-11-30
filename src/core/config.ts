@@ -1,5 +1,5 @@
 /**
- * Mercearia Pro Cloud — configuração central do sistema.
+ * BEARTEC COMERCIO PRO CLOUD — configuração central do sistema.
  * Assinatura de propriedade (UUID v5): 2dfce9de-de4b-57ae-a291-a170c20195cd
  */
 export const SYSTEM_SIGNATURE_UUID = '2dfce9de-de4b-57ae-a291-a170c20195cd' as const;
@@ -11,7 +11,7 @@ export const LEGACY_STATEMENT =
 export const SUPPORT_NAME = 'FABIO.TEC' as const;
 export const SUPPORT_WHATSAPP = '71999383974' as const;
 
-export const SYSTEM_NAME = 'Mercearia Pro Cloud' as const;
+export const SYSTEM_NAME = 'BEARTEC COMERCIO PRO CLOUD' as const;
 export const SUPPORT_BUTTON_LABEL = 'ajude o desenvolvedor' as const;
 export const PIX_COPIA_COLA =
   '00020126330014br.gov.bcb.pix0111015619225015204000053039865802BR5921FABIO SILVA DOS ANJOS6009Sao Paulo62290525REC6AF09CB01264A2203363336304C140' as const;

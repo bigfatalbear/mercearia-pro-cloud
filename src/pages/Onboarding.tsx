@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · wizard de personalização inicial · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · wizard de personalização inicial · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { ArrowLeft, ArrowRight, Check, ImagePlus } from 'lucide-react';
 import { CATALOG_ITEM_LABELS, DEFAULT_CATEGORIES, NICHE_LABELS, READY_THEMES } from '@/core/config';
@@ -285,7 +285,7 @@ export function Onboarding() {
                   {logoPreview ? (
                     <img src={logoPreview} alt="Logo" className="h-8 w-8 rounded-lg bg-white object-cover" />
                   ) : (
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/30 text-sm font-black">M</span>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/30 text-sm font-black">B</span>
                   )}
                   <div className="min-w-0">
                     <p className="truncate text-xs font-black">{brandName || merchant.store_name}</p>

@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · card de produto da vitrine · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · card de produto da vitrine · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { Plus, Tag } from 'lucide-react';
 import type { Product } from '@/core/types';
 import { formatBRL } from '@/core/utils';

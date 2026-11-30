@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · botão de apoio (QR PIX gerado localmente) · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · botão de apoio (QR PIX gerado localmente) · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { Check, Copy, Heart, X } from 'lucide-react';

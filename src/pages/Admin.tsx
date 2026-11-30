@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · painel super-admin da plataforma · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · painel super-admin da plataforma · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useEffect, useState, type FormEvent } from 'react';
 import { Database, KeyRound, Lock, Save, ShieldCheck } from 'lucide-react';
 import { AppShell } from '@/components/Shell';

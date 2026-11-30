@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · compartilhamento da vitrine (link, WhatsApp e QR) · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · compartilhamento da vitrine (link, WhatsApp e QR) · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { Check, Copy, Download, MessageCircle } from 'lucide-react';

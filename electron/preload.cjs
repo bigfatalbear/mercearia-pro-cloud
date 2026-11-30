@@ -1,5 +1,5 @@
 /*
- * Mercearia Pro Cloud — Electron preload (contextBridge)
+ * BEARTEC COMERCIO PRO CLOUD — Electron preload (contextBridge)
  * Assinatura de propriedade (UUID v5): 2dfce9de-de4b-57ae-a291-a170c20195cd
  *
  * Expõe window.desktopAPI = { getDataDir(): Promise<string>, isDesktop: true }

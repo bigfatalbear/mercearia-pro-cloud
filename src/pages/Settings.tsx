@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · configurações da loja (pagamento e marca) · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · configurações da loja (pagamento e marca) · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useEffect, useState, type FormEvent } from 'react';
 import { BadgeCheck, CreditCard, KeyRound, Link2, MapPin, Palette, Plus, Share2, Store } from 'lucide-react';
 import { AppShell } from '@/components/Shell';

@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · tema dinâmico via CSS Variables · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · tema dinâmico via CSS Variables · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import type { PublicStore } from './types';
 
 export interface BrandColors {

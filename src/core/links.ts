@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · links personalizados da vitrine · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · links personalizados da vitrine · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 
 /** Monta o link público da loja. Se houver base própria, usa-a; senão usa a origem do PWA. */
 export function storefrontUrl(slug: string, baseUrl?: string | null): string {

@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · vitrine do cliente, carrinho e checkout · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · vitrine do cliente, carrinho e checkout · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { ArrowLeft, MapPin, Plus, Search, ShoppingBag, Store as StoreIcon, Tag, Trash2 } from 'lucide-react';
 import { ProductCard } from '@/components/ProductCard';

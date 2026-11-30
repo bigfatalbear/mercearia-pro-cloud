@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · componentes de UI compartilhados · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · componentes de UI compartilhados · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import type { ReactNode } from 'react';
 import { Loader2, X } from 'lucide-react';
 import { readableText } from '@/core/theme';
@@ -30,7 +30,7 @@ export function Monogram({ name, size = 40 }: { name: string; size?: number }) {
         fontSize: size * 0.38,
       }}
     >
-      {initials || 'MP'}
+      {initials || 'BT'}
     </div>
   );
 }

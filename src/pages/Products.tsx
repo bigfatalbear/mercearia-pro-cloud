@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · gestão de produtos · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · gestão de produtos · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useEffect, useState, type FormEvent } from 'react';
 import { Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { AppShell } from '@/components/Shell';
@@ -159,7 +159,7 @@ export function Products() {
                 {product.image_url ? (
                   <img src={product.image_url} alt={product.name} loading="lazy" className="h-full w-full object-cover" />
                 ) : (
-                  <div className="flex h-full items-center justify-center text-2xl font-black text-gray-300">M</div>
+                  <div className="flex h-full items-center justify-center text-2xl font-black text-gray-300">B</div>
                 )}
               </div>
               <div className="min-w-0 flex-1">

@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · roteamento principal · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · roteamento principal · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useEffect, type ReactElement } from 'react';
 import { SupportButton } from '@/components/SupportButton';
 import { Loading } from '@/components/ui';

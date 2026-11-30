@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · tipos compartilhados · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · tipos compartilhados · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 
 export type Niche =
   | 'mercearia'

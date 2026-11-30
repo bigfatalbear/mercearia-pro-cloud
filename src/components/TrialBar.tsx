@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · barra de licença/trial · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · barra de licença/trial · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { AlertTriangle, Crown } from 'lucide-react';
 import { Link } from '@/core/router';
 import type { Merchant } from '@/core/types';

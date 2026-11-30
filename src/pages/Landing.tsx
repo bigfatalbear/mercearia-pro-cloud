@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · landing · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · landing · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { ArrowRight, Boxes, MapPin, MessageCircle, ShieldCheck, Smartphone, Store, Zap } from 'lucide-react';
 import { Link } from '@/core/router';
 import { SupportButton } from '@/components/SupportButton';
@@ -23,7 +23,7 @@ export function Landing() {
     <div className="min-h-screen bg-gradient-to-b from-emerald-50 to-white">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
         <div className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-primary text-lg font-black text-white">M</span>
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-primary text-lg font-black text-white">B</span>
           <span className="font-black text-gray-900">{SYSTEM_NAME}</span>
         </div>
         <nav className="flex items-center gap-2">

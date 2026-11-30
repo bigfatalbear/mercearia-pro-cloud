@@ -1,5 +1,5 @@
 /**
- * Mercearia Pro Cloud — Edge Function: verify-payment
+ * BEARTEC COMERCIO PRO CLOUD — Edge Function: verify-payment
  * Assinatura do sistema: 2dfce9de-de4b-57ae-a291-a170c20195cd
  *
  * Fallback de confirmação quando o webhook da InfinitePay não chega:

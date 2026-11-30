@@ -1,4 +1,4 @@
-/** Mercearia Pro Cloud · cache offline (IndexedDB: mercearia_pro_cloud_db) · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+/** BEARTEC COMERCIO PRO CLOUD · cache offline (IndexedDB: mercearia_pro_cloud_db) · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import type { Category, Product, PublicStore } from './types';
 
 const DB_NAME = 'mercearia_pro_cloud_db';
