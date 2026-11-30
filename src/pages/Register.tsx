@@ -90,7 +90,7 @@ export function Register() {
               <div>
                 <label className="label" htmlFor="infiniteTag">Sua InfiniteTag (recebimento das vendas)</label>
                 <input id="infiniteTag" className="input" required value={form.infiniteTag} onChange={(e) => set('infiniteTag', e.target.value)} placeholder="$seu_perfil" />
-                <p className="mt-1 text-[11px] text-gray-400">O dinheiro das vendas cai direto na sua conta InfinitePay.</p>
+                <p className="mt-1 text-[11px] text-gray-400">O dinheiro das vendas cai direto na sua conta InfinitePay. Você pode alterar isso depois em Configurações.</p>
               </div>
               <div>
                 <label className="label" htmlFor="email">E-mail</label>

@@ -5,7 +5,7 @@ import { SupportButton } from '@/components/SupportButton';
 import { SYSTEM_NAME } from '@/core/config';
 
 const FEATURES = [
-  { icon: Store, title: 'Vitrine digital', text: 'Catálogo bonito, busca, ofertas e pedido pelo celular.' },
+  { icon: Store, title: 'Vitrine digital', text: 'Catálogo de produtos ou serviços, busca, ofertas e pedido pelo celular.' },
   { icon: Zap, title: 'Estoque realtime', text: 'Ajustes no corredor da loja refletidos na hora na vitrine.' },
   { icon: Boxes, title: 'Separação inteligente', text: 'Pedidos organizados por corredor, com foto e observações.' },
   { icon: Smartphone, title: 'PWA + Desktop', text: 'Instale no celular ou no Windows. Funciona offline.' },
@@ -32,12 +32,12 @@ export function Landing() {
             <Zap size={13} /> 20 dias grátis · sem cartão para testar
           </span>
           <h1 className="mt-6 text-4xl font-black leading-[1.1] tracking-tight text-gray-900 sm:text-6xl">
-            Sua mercearia,
+            Seu comércio,
             <span className="block text-brand-primary">vendendo online hoje.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-gray-600 sm:text-lg">
             Vitrine digital, estoque em tempo real e pagamento direto na sua conta InfinitePay.
-            Feito para mercearias, hortifrútis, açougues, padarias e comércios do bairro.
+            Feito para qualquer comércio: lojas, mercearias, moda, saúde, serviços, educação e muito mais.
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link to="/cadastro" className="btn-primary !px-6 !py-3.5 text-sm">

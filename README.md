@@ -1,7 +1,9 @@
 # Mercearia Pro Cloud
 
-SaaS multi-lojista para mercearias, hortifrútis, açougues, padarias, adegas e pet shops:
-vitrine digital, estoque em tempo real e Checkout Integrado InfinitePay.
+SaaS multi-lojista para comércio em geral (lojas, mercearias, moda, saúde, serviços,
+educação, beleza, autos e imobiliárias): vitrine digital, estoque em tempo real e
+Checkout Integrado InfinitePay. Cada lojista configura a própria InfiniteTag/API Key
+e personaliza marca, nome do estabelecimento e o rótulo do catálogo (produto, serviço, item ou peça).
 
 **Assinatura de propriedade (UUID v5):** `2dfce9de-de4b-57ae-a291-a170c20195cd`
 **Repositório:** https://github.com/bigfatalbear/mercearia-pro-cloud
@@ -41,6 +43,15 @@ npm run build
 npm run electron:dev     # Desktop em desenvolvimento
 npm run electron:build   # Instalador NSIS com atalho na área de trabalho
 ```
+
+## Pagamentos por lojista (multitenant)
+
+Cada comerciante informa sua **InfiniteTag** e, opcionalmente, sua **API Key** em
+`#/configuracoes`. A Edge Function `create-checkout` usa a InfiniteTag (e a API Key,
+quando informada) do dono da loja para criar a cobrança — os pagamentos caem direto
+na conta dele. A API Key da plataforma é usada somente nas cobranças de licença SaaS.
+O webhook também consulta `payment_check` com a credencial do lojista correspondente.
+A vitrine pública nunca expõe `infinite_tag` nem `infinite_api_key`.
 
 ## Banco de dados
 

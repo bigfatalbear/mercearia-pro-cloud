@@ -95,6 +95,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
     const supabase = getAdminClient();
 
     let handle = '';
+    let merchantApiKey = '';
     let merchantId = '';
     let plan: 'monthly' | 'annual' = 'monthly';
 
@@ -141,12 +142,13 @@ Deno.serve(async (req: Request): Promise<Response> => {
 
       const { data: merchant, error: merchantError } = await supabase
         .from('merchants')
-        .select('infinite_tag')
+        .select('infinite_tag, infinite_api_key')
         .eq('id', merchantId)
         .maybeSingle();
 
       if (merchantError) throw merchantError;
       handle = str(merchant?.infinite_tag).replace(/^\$/, '');
+      merchantApiKey = str(merchant?.infinite_api_key);
     }
 
     if (!handle) throw new Error('Handle InfinitePay indisponível para validar o pagamento');
@@ -157,6 +159,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
       orderNsu,
       transactionNsu: transactionNsu || undefined,
       slug: slug || undefined,
+      apiKey: merchantApiKey || undefined,
     });
 
     console.log(`[webhook] ${eventType} order_nsu=${orderNsu} paid=${check.paid}`);

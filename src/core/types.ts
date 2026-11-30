@@ -1,6 +1,23 @@
 /** Mercearia Pro Cloud · tipos compartilhados · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 
-export type Niche = 'mercearia' | 'hortifruti' | 'acougue' | 'padaria' | 'adega' | 'petshop';
+export type Niche =
+  | 'mercearia'
+  | 'hortifruti'
+  | 'acougue'
+  | 'padaria'
+  | 'adega'
+  | 'petshop'
+  | 'comercio_geral'
+  | 'roupas'
+  | 'farmacia'
+  | 'beleza'
+  | 'moveis'
+  | 'eletronicos'
+  | 'servicos'
+  | 'escola'
+  | 'academia'
+  | 'auto'
+  | 'imobiliaria';
 export type UnitType = 'un' | 'kg' | 'g' | 'L' | 'ml' | 'pct';
 export type SubscriptionStatus = 'trial' | 'active' | 'expired' | 'suspended';
 export type OrderStatus =
@@ -22,8 +39,12 @@ export interface Merchant {
   id: string;
   slug: string;
   store_name: string;
+  brand_name: string | null;
+  catalog_item_label: 'produto' | 'serviço' | 'item' | 'peça';
   whatsapp: string;
   infinite_tag: string;
+  infinite_api_key: string | null;
+  payment_configured_at: string | null;
   niche: Niche | null;
   primary_color: string;
   accent_color: string;
@@ -46,6 +67,8 @@ export type PublicStore = Pick<
   | 'id'
   | 'slug'
   | 'store_name'
+  | 'brand_name'
+  | 'catalog_item_label'
   | 'whatsapp'
   | 'niche'
   | 'primary_color'

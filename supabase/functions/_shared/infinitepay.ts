@@ -27,6 +27,8 @@ export interface CreatePaymentLinkInput {
   orderNsu: string;
   redirectUrl: string;
   webhookUrl: string;
+  /** API Key da conta do lojista; quando ausente, usa a chave da plataforma. */
+  apiKey?: string;
 }
 
 export interface PaymentLink {
@@ -41,6 +43,7 @@ export interface PaymentCheckInput {
   orderNsu: string;
   transactionNsu?: string;
   slug?: string;
+  apiKey?: string;
 }
 
 export interface PaymentCheckResult {
@@ -105,7 +108,12 @@ function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-async function postJson<T>(path: string, body: Record<string, unknown>): Promise<T> {
+async function postJson<T>(
+  path: string,
+  body: Record<string, unknown>,
+  apiKeyOverride?: string,
+): Promise<T> {
+  const key = apiKeyOverride?.trim() || apiToken();
   let response: Response;
   try {
     response = await fetch(`${baseUrl()}${path}`, {
@@ -113,7 +121,7 @@ async function postJson<T>(path: string, body: Record<string, unknown>): Promise
       headers: {
         'Content-Type': 'application/json',
         Accept: 'application/json',
-        'X-Api-Key': apiToken(),
+        'X-Api-Key': key,
       },
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
@@ -181,7 +189,7 @@ export async function createPaymentLink(input: CreatePaymentLinkInput): Promise<
     order_nsu: input.orderNsu.trim(),
     redirect_url: input.redirectUrl,
     webhook_url: input.webhookUrl,
-  });
+  }, input.apiKey);
 
   const obj = record(raw);
   const url =
@@ -216,7 +224,7 @@ export async function paymentCheck(input: PaymentCheckInput): Promise<PaymentChe
   if (input.transactionNsu?.trim()) body.transaction_nsu = input.transactionNsu.trim();
   if (input.slug?.trim()) body.slug = input.slug.trim();
 
-  const raw = await postJson<unknown>('/payment_check', body);
+  const raw = await postJson<unknown>('/payment_check', body, input.apiKey);
   const outer = record(raw);
   const data = record(outer.data);
   const result = Object.keys(data).length > 0 ? data : outer;

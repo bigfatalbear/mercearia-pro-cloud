@@ -229,7 +229,7 @@ export function Store({ slug }: { slug: string }) {
       <div className="sticky top-[62px] z-20 -mx-4 mb-4 bg-[var(--brand-tone)] px-4 py-2">
         <div className="relative mb-2">
           <Search className="absolute left-3 top-3 text-gray-400" size={17} />
-          <input className="input pl-10" placeholder="Buscar produtos..." value={search} onChange={(e) => setSearch(e.target.value)} />
+          <input className="input pl-10" placeholder={`Buscar ${store.catalog_item_label}s...`} value={search} onChange={(e) => setSearch(e.target.value)} />
         </div>
         <div className="scrollbar-hide flex gap-2 overflow-x-auto pb-1">
           <button type="button" onClick={() => setCategoryId('all')} className={classNames('chip', categoryId === 'all' && 'chip-active')}>Todos</button>
@@ -254,7 +254,7 @@ export function Store({ slug }: { slug: string }) {
       </div>
 
       {filtered.length === 0 ? (
-        <EmptyState title="Nenhum produto disponível" description="Tente outra busca ou categoria." />
+        <EmptyState title={`Nenhum ${store.catalog_item_label} disponível`} description="Tente outra busca ou categoria." />
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {filtered.map((product) => (

@@ -1,6 +1,6 @@
 /** Mercearia Pro Cloud · shells de navegação · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import type { ReactNode } from 'react';
-import { Boxes, ClipboardList, LayoutDashboard, LogOut, Package, Store as StoreIcon } from 'lucide-react';
+import { Boxes, ClipboardList, LayoutDashboard, LogOut, Package, Settings as SettingsIcon, Store as StoreIcon } from 'lucide-react';
 import { Link, navigate, useRoute } from '@/core/router';
 import type { Merchant, PublicStore } from '@/core/types';
 import { classNames } from '@/core/utils';
@@ -14,6 +14,7 @@ const NAV = [
   { to: '/produtos', label: 'Produtos', icon: Package },
   { to: '/estoque', label: 'Estoque', icon: Boxes },
   { to: '/pedidos', label: 'Pedidos', icon: ClipboardList },
+  { to: '/configuracoes', label: 'Configurações', icon: SettingsIcon },
 ];
 
 interface AppShellProps {
@@ -95,7 +96,7 @@ export function StoreShell({ store, children }: { store: PublicStore; children: 
             <Monogram name={store.store_name} size={40} />
           )}
           <div className="min-w-0 flex-1">
-            <p className="truncate text-base font-black leading-tight text-gray-900">{store.store_name}</p>
+            <p className="truncate text-base font-black leading-tight text-gray-900">{store.brand_name || store.store_name}</p>
             {store.slogan && <p className="truncate text-[11px] text-gray-500">{store.slogan}</p>}
           </div>
           <span

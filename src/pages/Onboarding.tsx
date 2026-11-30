@@ -1,7 +1,7 @@
 /** Mercearia Pro Cloud · wizard de personalização inicial · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { ArrowLeft, ArrowRight, Check, ImagePlus } from 'lucide-react';
-import { DEFAULT_CATEGORIES, NICHE_LABELS, READY_THEMES } from '@/core/config';
+import { CATALOG_ITEM_LABELS, DEFAULT_CATEGORIES, NICHE_LABELS, READY_THEMES } from '@/core/config';
 import { seedCategories, updateMerchant } from '@/core/api';
 import { useAuth, useMerchant } from '@/core/hooks';
 import { uploadWebP } from '@/core/image';
@@ -15,7 +15,9 @@ export function Onboarding() {
   const { user } = useAuth();
   const { merchant, loading } = useMerchant(user?.id);
   const [step, setStep] = useState(0);
-  const [niche, setNiche] = useState<Niche>('mercearia');
+  const [niche, setNiche] = useState<Niche>('comercio_geral');
+  const [brandName, setBrandName] = useState('');
+  const [catalogLabel, setCatalogLabel] = useState<(typeof CATALOG_ITEM_LABELS)[number]>('produto');
   const [primary, setPrimary] = useState('#16a34a');
   const [accent, setAccent] = useState('#f59e0b');
   const [tone, setTone] = useState('#ffffff');
@@ -31,7 +33,9 @@ export function Onboarding() {
 
   useEffect(() => {
     if (!merchant) return;
-    setNiche((merchant.niche as Niche) ?? 'mercearia');
+    setNiche((merchant.niche as Niche) ?? 'comercio_geral');
+    setBrandName(merchant.brand_name ?? '');
+    setCatalogLabel(merchant.catalog_item_label ?? 'produto');
     setPrimary(merchant.primary_color);
     setAccent(merchant.accent_color);
     setTone(merchant.background_tone);
@@ -72,6 +76,8 @@ export function Onboarding() {
       }
       await updateMerchant(merchant.id, {
         niche,
+        brand_name: brandName.trim() || null,
+        catalog_item_label: catalogLabel,
         primary_color: primary,
         accent_color: accent,
         background_tone: tone,
@@ -190,6 +196,17 @@ export function Onboarding() {
                   </div>
                 </div>
                 <label className="mt-6 block">
+                  <span className="label">Nome da sua marca no serviço</span>
+                  <input className="input" value={brandName} onChange={(e) => setBrandName(e.target.value)} placeholder={merchant.store_name} />
+                  <p className="mt-1 text-[11px] text-gray-400">Aparece no topo da vitrine. Se vazio, usamos o nome do estabelecimento.</p>
+                </label>
+                <label className="mt-4 block">
+                  <span className="label">Como chamar o que você oferece?</span>
+                  <select className="input" value={catalogLabel} onChange={(e) => setCatalogLabel(e.target.value as (typeof CATALOG_ITEM_LABELS)[number])}>
+                    {CATALOG_ITEM_LABELS.map((label) => <option key={label} value={label}>{label.charAt(0).toUpperCase() + label.slice(1)}</option>)}
+                  </select>
+                </label>
+                <label className="mt-4 block">
                   <span className="label">Slogan / aviso do topo</span>
                   <input className="input" value={slogan} onChange={(e) => setSlogan(e.target.value)} placeholder="Peça já! Entrega rápida no bairro" />
                 </label>
@@ -271,7 +288,7 @@ export function Onboarding() {
                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/30 text-sm font-black">M</span>
                   )}
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-black">{merchant.store_name}</p>
+                    <p className="truncate text-xs font-black">{brandName || merchant.store_name}</p>
                     <p className="truncate text-[9px] opacity-90">{slogan || 'Sua loja online'}</p>
                   </div>
                 </div>
@@ -282,7 +299,7 @@ export function Onboarding() {
                   {[1, 2].map((item) => (
                     <div key={item} className="rounded-xl bg-white p-2 shadow-sm">
                       <div className="mb-2 h-16 rounded-lg bg-gray-100" />
-                      <p className="text-[10px] font-bold text-gray-700">Produto {item}</p>
+                      <p className="text-[10px] font-bold text-gray-700">{catalogLabel} {item}</p>
                       <p className="text-xs font-black" style={{ color: primary }}>R$ 9,90</p>
                       <span className="mt-2 block rounded-lg py-1 text-center text-[9px] font-bold text-white" style={{ background: primary }}>
                         Adicionar

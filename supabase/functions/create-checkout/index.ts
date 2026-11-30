@@ -86,8 +86,8 @@ async function handleLicense(
 
   const amountCents = plan === 'annual' ? LICENSE_ANNUAL_CENTS : LICENSE_MONTHLY_CENTS;
   const description = plan === 'annual'
-    ? 'Licença anual Mercearia Pro Cloud'
-    : 'Licença mensal Mercearia Pro Cloud';
+    ? 'Licença anual da plataforma Mercearia Pro Cloud'
+    : 'Licença mensal da plataforma Mercearia Pro Cloud';
   const orderNsu = `LIC-${merchantId}-${Date.now()}`;
 
   const { error: insertError } = await supabase.from('license_payments').insert({
@@ -150,7 +150,7 @@ async function handleOrder(
 
   const { data: merchant, error: merchantError } = await supabase
     .from('merchants')
-    .select('id, infinite_tag')
+    .select('id, infinite_tag, infinite_api_key')
     .eq('id', order.merchant_id)
     .maybeSingle();
 
@@ -164,17 +164,19 @@ async function handleOrder(
   }
 
   const items: CheckoutItem[] = orderItems.map((item) => ({
-    description: String(item.name || 'Produto'),
+    description: String(item.name || 'Item'),
     price: Number(item.unit_price_cents) || 0,
     quantity: Number(item.quantity) || 0,
   }));
 
+  const merchantApiKey = (merchant?.infinite_api_key || '').trim();
   const link = await createPaymentLink({
     handle,
     items,
     orderNsu: order.order_nsu,
     redirectUrl: `${origin}/#/pedido/${encodeURIComponent(order.order_nsu)}`,
     webhookUrl: webhookUrl(),
+    apiKey: merchantApiKey || undefined,
   });
 
   const { error: updateError } = await supabase

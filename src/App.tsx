@@ -14,6 +14,7 @@ import { OrderStatus } from '@/pages/OrderStatus';
 import { Products } from '@/pages/Products';
 import { Register } from '@/pages/Register';
 import { Renew } from '@/pages/Renew';
+import { Settings } from '@/pages/Settings';
 import { Stock } from '@/pages/Stock';
 import { Store } from '@/pages/Store';
 
@@ -22,6 +23,7 @@ const PROTECTED: Record<string, () => ReactElement> = {
   '/produtos': Products,
   '/estoque': Stock,
   '/pedidos': Kds,
+  '/configuracoes': Settings,
   '/renovar': Renew,
   '/admin': Admin,
   '/onboarding': Onboarding,

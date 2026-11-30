@@ -28,22 +28,46 @@ export const STOCK_RESERVATION_MINUTES = 15;
 export const DEFAULT_SAFETY_MARGIN = 0;
 
 export const NICHE_LABELS = {
+  comercio_geral: 'Comércio Geral / Loja',
   mercearia: 'Mercearia / Minimercado',
   hortifruti: 'Hortifrúti',
   acougue: 'Açougue / Carnes',
   padaria: 'Padaria / Confeitaria',
   adega: 'Adega / Bebidas',
   petshop: 'Pet Shop / Agro',
+  roupas: 'Moda / Roupas',
+  farmacia: 'Farmácia / Saúde',
+  beleza: 'Beleza / Estética',
+  moveis: 'Móveis / Decoração',
+  eletronicos: 'Eletrônicos / Informática',
+  servicos: 'Serviços Profissionais',
+  escola: 'Educação / Cursos',
+  academia: 'Academia / Fitness',
+  auto: 'Autopeças / Oficina',
+  imobiliaria: 'Imobiliária / Construção',
 } as const;
 
 export const DEFAULT_CATEGORIES: Record<keyof typeof NICHE_LABELS, string[]> = {
+  comercio_geral: ['Destaques', 'Utilidades', 'Casa', 'Escritório', 'Presentes', 'Outros'],
   mercearia: ['Alimentos', 'Bebidas', 'Limpeza', 'Higiene', 'Padaria', 'Congelados'],
   hortifruti: ['Frutas', 'Verduras', 'Legumes', 'Temperos', 'Orgânicos', 'Sucos'],
   acougue: ['Bovinos', 'Suínos', 'Aves', 'Peixes', 'Frios', 'Embutidos'],
   padaria: ['Pães', 'Bolos', 'Doces', 'Salgados', 'Café', 'Confeitaria'],
   adega: ['Vinhos', 'Cervejas', 'Destilados', 'Refrigerantes', 'Águas', 'Sucos'],
   petshop: ['Cães', 'Gatos', 'Aves', 'Higiene', 'Acessórios', 'Agro'],
+  roupas: ['Masculino', 'Feminino', 'Infantil', 'Calçados', 'Acessórios', 'Promoções'],
+  farmacia: ['Medicamentos', 'Genéricos', 'Vitaminas', 'Higiene', 'Beleza', 'Saúde'],
+  beleza: ['Cabelo', 'Unhas', 'Maquiagem', 'Skincare', 'Perfumes', 'Tratamentos'],
+  moveis: ['Sala', 'Quarto', 'Cozinha', 'Escritório', 'Decoração', 'Ofertas'],
+  eletronicos: ['Celulares', 'Computadores', 'Áudio', 'TV e Vídeo', 'Acessórios', 'Garantias'],
+  servicos: ['Consultoria', 'Instalação', 'Manutenção', 'Design', 'Desenvolvimento', 'Pacotes'],
+  escola: ['Cursos', 'Material', 'Livros', 'Oficinas', 'Mensalidades', 'Extras'],
+  academia: ['Musculação', 'Cardio', 'Aulas', 'Personal', 'Suplementos', 'Planos'],
+  auto: ['Peças', 'Serviços', 'Lubrificantes', 'Pneus', 'Acessórios', 'Oficina'],
+  imobiliaria: ['Aluguel', 'Venda', 'Imóveis Novos', 'Terrenos', 'Condomínios', 'Documentação'],
 };
+
+export const CATALOG_ITEM_LABELS = ['produto', 'serviço', 'item', 'peça'] as const;
 
 export const READY_THEMES = [
   { name: 'Verde Fresco', primary: '#16a34a', accent: '#f59e0b', tone: '#ffffff' },
