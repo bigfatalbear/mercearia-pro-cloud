@@ -16,7 +16,7 @@
 
 /* global self, caches, fetch */
 
-var CACHE_NAME = 'mercearia-pro-cloud-v1';
+var CACHE_NAME = 'mercearia-pro-cloud-v2';
 var SIGNATURE = '2dfce9de-de4b-57ae-a291-a170c20195cd';
 var PRECACHE_URLS = [
   './',
@@ -93,35 +93,28 @@ function cacheFirst(request) {
   });
 }
 
-/* navegação: cache-first com revalidação silenciosa; offline.html como fallback */
+/* navegação: NETWORK-FIRST. O HTML sempre vem do servidor para evitar que um
+   index antigo referencie arquivos JS/CSS que não existem mais após um deploy.
+   O cache só é usado quando offline. */
 function navigationHandler(request) {
   var cachePromise = caches.open(CACHE_NAME);
-  return cachePromise.then(function (cache) {
-    return cache.match(request)
-      .then(function (hit) { return hit || cache.match('./index.html'); })
-      .then(function (hit) { return hit || cache.match('./'); })
-      .then(function (cached) {
-        if (cached) {
-          fetch(request).then(function (response) {
-            if (response && response.ok && response.type === 'basic') {
-              return cache.put('./index.html', response.clone());
-            }
-            return undefined;
-          }).catch(function () { return undefined; });
-          return cached;
-        }
-        return fetch(request).then(function (response) {
-          if (response && response.ok && response.type === 'basic') {
-            cache.put('./index.html', response.clone());
-          }
-          return response;
-        }).catch(function () {
-          return cache.match('./offline.html').then(function (offline) {
-            return offline || OFFLINE_RESPONSE.clone();
+  return fetch(request)
+    .then(function (response) {
+      if (response && response.ok && response.type === 'basic') {
+        cachePromise.then(function (cache) { return cache.put('./index.html', response.clone()); })
+          .catch(function () { return undefined; });
+      }
+      return response;
+    })
+    .catch(function () {
+      return cachePromise
+        .then(function (cache) {
+          return cache.match('./index.html').then(function (hit) {
+            return hit || cache.match('./') || cache.match('./offline.html');
           });
-        });
-      });
-  });
+        })
+        .then(function (cached) { return cached || OFFLINE_RESPONSE.clone(); });
+    });
 }
 
 /* network-first para dados do Supabase; fallback de cache quando offline */
