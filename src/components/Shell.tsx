@@ -7,7 +7,7 @@ import { classNames } from '@/core/utils';
 import { Monogram } from './ui';
 import { TrialBar } from './TrialBar';
 import { SYSTEM_NAME, SUPPORT_BUTTON_LABEL, SYSTEM_SIGNATURE_UUID } from '@/core/config';
-import { useAuth } from '@/core/hooks';
+import { useAuth, useIsPlatformAdmin } from '@/core/hooks';
 
 const NAV = [
   { to: '/painel', label: 'Painel', icon: LayoutDashboard },
@@ -27,6 +27,7 @@ interface AppShellProps {
 export function AppShell({ merchant, title, children }: AppShellProps) {
   const route = useRoute();
   const { signOut } = useAuth();
+  const isAdmin = useIsPlatformAdmin();
   return (
     <div className="min-h-screen bg-gray-50 pb-24">
       <TrialBar merchant={merchant} />
@@ -50,7 +51,7 @@ export function AppShell({ merchant, title, children }: AppShellProps) {
           </button>
         </div>
         <nav className="scrollbar-hide mx-auto flex max-w-6xl gap-1 overflow-x-auto px-3 pb-2">
-          {NAV.map(({ to, label, icon: Icon }) => (
+          {NAV.filter((item) => item.to !== '/admin' || isAdmin).map(({ to, label, icon: Icon }) => (
             <Link
               key={to}
               to={to}
@@ -76,10 +77,12 @@ export function AppShell({ merchant, title, children }: AppShellProps) {
       </main>
       <footer className="mx-auto max-w-6xl px-4 pb-8 text-center text-xs text-gray-400">
         {SYSTEM_NAME} · UUID {SYSTEM_SIGNATURE_UUID} ·{' '}
-        <Link to="/admin" className="underline">
-          Admin da plataforma
-        </Link>
-        <span className="mx-2">·</span>
+        {isAdmin && (
+          <>
+            <Link to="/admin" className="underline">Admin da plataforma</Link>
+            <span className="mx-2">·</span>
+          </>
+        )}
         {SUPPORT_BUTTON_LABEL}
       </footer>
     </div>

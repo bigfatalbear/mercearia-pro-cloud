@@ -9,6 +9,7 @@ import {
   SYSTEM_NAME,
 } from '@/core/config';
 import { whatsappLink } from '@/core/utils';
+import { useIsPlatformAdmin } from '@/core/hooks';
 
 const FEATURES = [
   { icon: Store, title: 'Vitrine digital', text: 'Catálogo de produtos ou serviços, busca, ofertas e pedido pelo celular.' },
@@ -19,6 +20,8 @@ const FEATURES = [
 ];
 
 export function Landing() {
+  const isAdmin = useIsPlatformAdmin();
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-emerald-50 to-white">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
@@ -28,7 +31,7 @@ export function Landing() {
         </div>
         <nav className="flex items-center gap-2">
           <Link to="/loja/demo" className="btn-ghost !py-2 text-xs">Ver vitrine</Link>
-          <Link to="/admin" className="btn-ghost !py-2 text-xs"><ShieldCheck size={14} /> Admin</Link>
+          {isAdmin && <Link to="/admin" className="btn-ghost !py-2 text-xs"><ShieldCheck size={14} /> Admin</Link>}
           <Link to="/cadastro" className="btn-primary !py-2 text-xs">Começar grátis</Link>
         </nav>
       </header>
@@ -53,9 +56,11 @@ export function Landing() {
             <Link to="/loja/demo" className="btn-ghost !px-6 !py-3.5 text-sm">
               Explorar uma vitrine
             </Link>
-            <Link to="/admin" className="btn-ghost !px-6 !py-3.5 text-sm">
-              <ShieldCheck size={16} /> Área do administrador
-            </Link>
+            {isAdmin && (
+              <Link to="/admin" className="btn-ghost !px-6 !py-3.5 text-sm">
+                <ShieldCheck size={16} /> Área do administrador
+              </Link>
+            )}
           </div>
         </section>
 

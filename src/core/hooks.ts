@@ -1,7 +1,7 @@
 /** BEARTEC COMERCIO PRO CLOUD · hooks de sessão e perfil · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useCallback, useEffect, useState } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
-import { getMerchant } from './api';
+import { getMerchant, isPlatformAdmin } from './api';
 import { supabase } from './supabase';
 import type { Merchant } from './types';
 
@@ -39,6 +39,34 @@ export function useAuth(): AuthState {
   }, []);
 
   return { session, user: session?.user ?? null, loading, signOut };
+}
+
+/** Verdadeiro apenas para a conta do dono da plataforma. */
+export function useIsPlatformAdmin(): boolean {
+  const { user } = useAuth();
+  const [admin, setAdmin] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    if (!user) {
+      setAdmin(false);
+      return () => {
+        active = false;
+      };
+    }
+    void isPlatformAdmin(user.id)
+      .then((ok) => {
+        if (active) setAdmin(ok);
+      })
+      .catch(() => {
+        if (active) setAdmin(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [user]);
+
+  return admin;
 }
 
 export interface MerchantState {

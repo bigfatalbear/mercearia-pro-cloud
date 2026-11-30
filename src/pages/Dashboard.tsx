@@ -1,11 +1,11 @@
 /** BEARTEC COMERCIO PRO CLOUD · painel do lojista · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useEffect, useState } from 'react';
-import { Boxes, ClipboardList, Copy, ExternalLink, Package, Share2, Store as StoreIcon } from 'lucide-react';
+import { Boxes, ClipboardList, Copy, ExternalLink, Package, Share2, ShieldCheck, Store as StoreIcon } from 'lucide-react';
 import { AppShell } from '@/components/Shell';
 import { ShareStoreModal } from '@/components/ShareStoreModal';
 import { EmptyState, Loading } from '@/components/ui';
 import { listOrders, listProducts, updateMerchant } from '@/core/api';
-import { useAuth, useMerchant } from '@/core/hooks';
+import { useAuth, useIsPlatformAdmin, useMerchant } from '@/core/hooks';
 import { storefrontUrl } from '@/core/links';
 import { Link } from '@/core/router';
 import type { OrderWithItems, Product } from '@/core/types';
@@ -14,6 +14,7 @@ import { formatBRL } from '@/core/utils';
 export function Dashboard() {
   const { user } = useAuth();
   const { merchant, loading, refresh } = useMerchant(user?.id);
+  const isAdmin = useIsPlatformAdmin();
   const [products, setProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<OrderWithItems[]>([]);
   const [copied, setCopied] = useState(false);
@@ -86,7 +87,7 @@ export function Dashboard() {
             <Link to="/produtos" className="btn-ghost justify-start"><Package size={16} /> Produtos</Link>
             <Link to="/estoque" className="btn-ghost justify-start"><Boxes size={16} /> Ajustar estoque</Link>
             <Link to="/pedidos" className="btn-ghost justify-start"><ClipboardList size={16} /> Pedidos</Link>
-            <Link to="/admin" className="btn-ghost justify-start"><StoreIcon size={16} /> Admin</Link>
+            {isAdmin && <Link to="/admin" className="btn-ghost justify-start"><ShieldCheck size={16} /> Admin</Link>}
           </div>
         </section>
       </div>
