@@ -1,0 +1,73 @@
+/** Mercearia Pro Cloud · hooks de sessão e perfil · 2dfce9de-de4b-57ae-a291-a170c20195cd */
+import { useCallback, useEffect, useState } from 'react';
+import type { Session, User } from '@supabase/supabase-js';
+import { getMerchant } from './api';
+import { supabase } from './supabase';
+import type { Merchant } from './types';
+
+export interface AuthState {
+  session: Session | null;
+  user: User | null;
+  loading: boolean;
+  signOut: () => Promise<void>;
+}
+
+export function useAuth(): AuthState {
+  const [session, setSession] = useState<Session | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    void supabase.auth.getSession().then(({ data }) => {
+      if (active) {
+        setSession(data.session);
+        setLoading(false);
+      }
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, next) => {
+      setSession(next);
+      setLoading(false);
+    });
+    return () => {
+      active = false;
+      listener.subscription.unsubscribe();
+    };
+  }, []);
+
+  const signOut = useCallback(async () => {
+    await supabase.auth.signOut();
+  }, []);
+
+  return { session, user: session?.user ?? null, loading, signOut };
+}
+
+export interface MerchantState {
+  merchant: Merchant | null;
+  loading: boolean;
+  refresh: () => Promise<void>;
+}
+
+export function useMerchant(userId: string | undefined): MerchantState {
+  const [merchant, setMerchant] = useState<Merchant | null>(null);
+  const [loading, setLoading] = useState(Boolean(userId));
+
+  const refresh = useCallback(async () => {
+    if (!userId) {
+      setMerchant(null);
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    try {
+      setMerchant(await getMerchant(userId));
+    } finally {
+      setLoading(false);
+    }
+  }, [userId]);
+
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
+
+  return { merchant, loading, refresh };
+}
