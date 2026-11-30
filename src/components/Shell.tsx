@@ -1,6 +1,6 @@
 /** Mercearia Pro Cloud · shells de navegação · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import type { ReactNode } from 'react';
-import { Boxes, ClipboardList, LayoutDashboard, LogOut, Package, Settings as SettingsIcon, Store as StoreIcon } from 'lucide-react';
+import { Boxes, ClipboardList, LayoutDashboard, LogOut, Package, Settings as SettingsIcon, ShieldCheck, Store as StoreIcon } from 'lucide-react';
 import { Link, navigate, useRoute } from '@/core/router';
 import type { Merchant, PublicStore } from '@/core/types';
 import { classNames } from '@/core/utils';
@@ -15,6 +15,7 @@ const NAV = [
   { to: '/estoque', label: 'Estoque', icon: Boxes },
   { to: '/pedidos', label: 'Pedidos', icon: ClipboardList },
   { to: '/configuracoes', label: 'Configurações', icon: SettingsIcon },
+  { to: '/admin', label: 'Admin', icon: ShieldCheck },
 ];
 
 interface AppShellProps {
