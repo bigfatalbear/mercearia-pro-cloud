@@ -1,8 +1,12 @@
 /** Mercearia Pro Cloud · landing · 2dfce9de-de4b-57ae-a291-a170c20195cd */
-import { ArrowRight, Boxes, MapPin, Smartphone, Store, Zap } from 'lucide-react';
+import { ArrowRight, Boxes, MapPin, MessageCircle, Smartphone, Store, Zap } from 'lucide-react';
 import { Link } from '@/core/router';
 import { SupportButton } from '@/components/SupportButton';
 import { SYSTEM_NAME } from '@/core/config';
+import { whatsappLink } from '@/core/utils';
+
+const SUPPORT_NAME = 'FABIO.TEC';
+const SUPPORT_WHATSAPP = '71999383974';
 
 const FEATURES = [
   { icon: Store, title: 'Vitrine digital', text: 'Catálogo de produtos ou serviços, busca, ofertas e pedido pelo celular.' },
@@ -61,17 +65,23 @@ export function Landing() {
           ))}
         </section>
 
-        <section className="mt-14 rounded-3xl bg-gray-900 p-8 text-center text-white">
-          <h2 className="text-2xl font-black">Infraestrutura de custo zero</h2>
-          <p className="mx-auto mt-2 max-w-2xl text-sm text-gray-300">
-            Supabase, Cloudflare R2, GitHub Pages e Checkout Integrado InfinitePay.
-            Seus dados relacionais ficam no PostgreSQL (schema <code>public</code> com RLS), as imagens WebP no bucket R2 e o cache offline no IndexedDB <code>mercearia_pro_cloud_db</code>.
-          </p>
+        <section className="mt-14 rounded-3xl bg-emerald-600 p-8 text-center text-white">
+          <h2 className="text-2xl font-black">Precisa de ajuda?</h2>
+          <p className="mt-2 text-sm text-emerald-50">Suporte técnico: <b>{SUPPORT_NAME}</b></p>
+          <a
+            href={whatsappLink(SUPPORT_WHATSAPP, `Olá! Preciso de suporte técnico no ${SYSTEM_NAME}.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-emerald-700 transition hover:scale-105"
+          >
+            <MessageCircle size={17} /> Falar com suporte no WhatsApp
+          </a>
+          <p className="mt-3 text-xs text-emerald-50">WhatsApp: {SUPPORT_WHATSAPP}</p>
         </section>
       </main>
 
       <footer className="border-t border-gray-100 py-8 text-center text-xs text-gray-400">
-        {SYSTEM_NAME} · UUID 2dfce9de-de4b-57ae-a291-a170c20195cd
+        {SYSTEM_NAME} · Suporte técnico: {SUPPORT_NAME} · WhatsApp {SUPPORT_WHATSAPP}
         <div className="mt-3">
           <SupportButton inline />
         </div>
