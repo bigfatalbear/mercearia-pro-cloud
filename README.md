@@ -28,6 +28,24 @@ e personaliza marca, nome do estabelecimento e o rótulo do catálogo (produto, 
 
 Esses caminhos também aparecem no painel super-admin (`#/admin`).
 
+## Atualizações futuras sem perda de dados
+
+O projeto foi desenhado para evoluir sem apagar cadastros:
+
+- **Fonte da verdade é o Supabase Postgres**, não o frontend. Publicar no GitHub Pages troca apenas arquivos estáticos; nenhum dado é tocado.
+- **Migrations são aditivas**: use sempre um arquivo novo e numerado em `supabase/migrations/` (`0008_...`, `0009_...`), com `ADD COLUMN IF NOT EXISTS`, `CREATE OR REPLACE` e `CREATE POLICY` idempotente. **Nunca edite uma migration já aplicada.**
+- **Nunca use `DROP TABLE`, `TRUNCATE` ou `DELETE` em migrations** de rotina. Limpeza de testes é feita pontualmente e apenas em registros criados para teste.
+- **Imagens no R2** usam chaves imutáveis `merchants/{merchant_id}/products/{product_id}.webp` e `.../brand/logo.webp`; atualizar o app não altera essas chaves.
+- **IndexedDB (`mercearia_pro_cloud_db`) é apenas cache offline**. Se for limpo, o catálogo é recarregado do Supabase — nenhum cadastro é perdido.
+- **Rollback de código**: basta fazer deploy do commit anterior; o banco permanece compatível porque as mudanças são aditivas.
+- **Backup antes de mudanças sensíveis** no banco:
+
+```bash
+npx supabase db dump --remote --data-only --file backup-$(date +%F).sql
+```
+
+O projeto Supabase Free mantém backups diários automáticos por 7 dias no dashboard.
+
 ## Executar localmente
 
 ```bash
