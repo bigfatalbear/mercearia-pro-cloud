@@ -158,6 +158,25 @@ A limpeza de reservas expiradas é agendada por `.github/workflows/cleanup.yml` 
 
 20 dias de trial (`trial_ends_at`). Após expirar, RLS bloqueia escrita e a tela `#/renovar` abre o Checkout Integrado com a InfiniteTag da plataforma (`$fabiosilvaanjos`). Webhook `paid` chama `activate_license` (+30 dias ou +365 dias no plano anual).
 
+## Vitrine pública sem Supabase (fallback estático)
+
+Blindagem de 2026-12-16: com o Supabase pausado, sem rede ou sem os secrets
+`VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` no build, a vitrine pública não
+quebra mais com "Loja não encontrada".
+
+- `src/core/staticCatalog.ts`: conteúdo estático versionado. Como não havia
+  seed/demo de produtos no repositório, **nenhum produto foi inventado**: a
+  rota `#/loja/demo` mostra vitrine de demonstração rotulada, sem itens à
+  venda, apresentando o sistema com chamada para o WhatsApp (71) 99938-3974.
+  Se existir loja `demo` real no banco, ela tem prioridade sobre o fallback.
+- `src/core/api.ts`: `getPublicStore`/`getPublicProducts` têm timeout de 6s e
+  nunca lançam; slug desconhecido/sem banco mostra estado honesto com suporte.
+- `src/core/supabase.ts`: sem configuração, usa placeholder para o app abrir;
+  login/admin/painel continuam exigindo o Supabase real (despausar o projeto
+  restaura tudo, sem migration nem perda de dados).
+- Deploy: push em `main` dispara `.github/workflows/deploy.yml`
+  (build + GitHub Pages). Não há branch `gh-pages`.
+
 ## Apoio ao desenvolvedor
 
 Botão com o texto exato `ajude o desenvolvedor` presente em todas as telas. Modal com QR Code gerado localmente e botão **Copiar Código PIX** para a chave Copia e Cola definida em `src/core/config.ts`.

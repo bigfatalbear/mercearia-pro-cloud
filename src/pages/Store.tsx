@@ -1,12 +1,14 @@
 /** BEARTEC COMERCIO PRO CLOUD · vitrine do cliente, carrinho e checkout · 2dfce9de-de4b-57ae-a291-a170c20195cd */
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
-import { ArrowLeft, MapPin, Plus, Search, ShoppingBag, Store as StoreIcon, Tag, Trash2 } from 'lucide-react';
+import { ArrowLeft, MapPin, MessageCircle, Plus, Search, ShoppingBag, Store as StoreIcon, Tag, Trash2 } from 'lucide-react';
 import { ProductCard } from '@/components/ProductCard';
 import { StoreShell } from '@/components/Shell';
 import { EmptyState, Loading, Modal, Monogram } from '@/components/ui';
 import { createCheckout, getPublicProducts, getPublicStore, listCategories, reserveOrder, subscribeToProducts } from '@/core/api';
 import { loadCatalog, saveCatalog } from '@/core/offline';
+import { SUPPORT_WHATSAPP, SYSTEM_NAME } from '@/core/config';
 import { Link } from '@/core/router';
+import { DEMO_FEATURES, SUPPORT_WHATSAPP_DISPLAY, isDemoStore } from '@/core/staticCatalog';
 import { applyStoreBrand } from '@/core/theme';
 import type { Category, DeliveryType, Product, PublicStore, ReserveItemInput } from '@/core/types';
 import { classNames, formatBRL, whatsappLink } from '@/core/utils';
@@ -58,9 +60,11 @@ export function Store({ slug }: { slug: string }) {
   const load = useCallback(async () => {
     setLoading(true);
     try {
+      // getPublicStore nunca lança: sem Supabase, "demo" usa o fallback
+      // estático rotulado e outros slugs retornam null (estado honesto).
       const found = await getPublicStore(slug);
       if (!found) {
-        const cached = await loadCatalog(slug);
+        const cached = await loadCatalog(slug).catch(() => undefined);
         if (cached) {
           setStore(cached.store);
           setProducts(cached.products);
@@ -74,10 +78,25 @@ export function Store({ slug }: { slug: string }) {
       setStore(found);
       applyStoreBrand(found);
       sessionStorage.setItem('mercearia_pro_cloud_store_name', found.store_name);
-      const [list, cats] = await Promise.all([getPublicProducts(found.id), listCategories(found.id)]);
+      const [list, cats] = await Promise.all([
+        getPublicProducts(found.id).catch(() => [] as Product[]),
+        listCategories(found.id).catch(() => [] as Category[]),
+      ]);
       setProducts(list);
       setCategories(cats);
-      await saveCatalog({ slug, store: found, products: list, categories: cats, savedAt: new Date().toISOString() }).catch(() => undefined);
+      if (!isDemoStore(found)) {
+        await saveCatalog({ slug, store: found, products: list, categories: cats, savedAt: new Date().toISOString() }).catch(() => undefined);
+      }
+    } catch {
+      const cached = await loadCatalog(slug).catch(() => undefined);
+      if (cached) {
+        setStore(cached.store);
+        setProducts(cached.products);
+        setCategories(cached.categories);
+        setOffline(true);
+      } else {
+        setStore(null);
+      }
     } finally {
       setLoading(false);
     }
@@ -99,7 +118,7 @@ export function Store({ slug }: { slug: string }) {
   }, [load]);
 
   useEffect(() => {
-    if (!store || offline) return;
+    if (!store || offline || isDemoStore(store)) return;
     return subscribeToProducts(store.id, (updated) => {
       setProducts((prev) => {
         const index = prev.findIndex((item) => item.id === updated.id);
@@ -168,6 +187,10 @@ export function Store({ slug }: { slug: string }) {
   const submitOrder = async (event: FormEvent) => {
     event.preventDefault();
     if (!store || lines.length === 0) return;
+    if (isDemoStore(store)) {
+      setError(`Esta é uma vitrine de demonstração, sem pedidos reais. Fale no WhatsApp ${SUPPORT_WHATSAPP_DISPLAY} para criar a sua loja.`);
+      return;
+    }
     setBusy(true);
     setError('');
     try {
@@ -213,18 +236,40 @@ export function Store({ slug }: { slug: string }) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-gray-50 p-6 text-center">
         <StoreIcon size={40} className="text-gray-300" />
-        <h1 className="text-xl font-black text-gray-900">Loja não encontrada</h1>
-        <p className="text-sm text-gray-500">Confira o endereço ou volte para a página inicial.</p>
-        <Link to="/" className="btn-primary"><ArrowLeft size={16} /> Início</Link>
+        <h1 className="text-xl font-black text-gray-900">Vitrine indisponível no momento</h1>
+        <p className="max-w-md text-sm text-gray-500">
+          Não conseguimos carregar a loja “{slug}”. Confira o endereço — ou o sistema pode estar em
+          manutenção. O {SYSTEM_NAME} continua apresentável: veja a vitrine de demonstração ou fale
+          com o suporte no WhatsApp {SUPPORT_WHATSAPP_DISPLAY}.
+        </p>
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <Link to="/loja/demo" className="btn-primary"><StoreIcon size={16} /> Ver vitrine de demonstração</Link>
+          <a
+            href={whatsappLink(SUPPORT_WHATSAPP, `Olá! Preciso de ajuda com a vitrine "${slug}" do ${SYSTEM_NAME}.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-ghost"
+          >
+            <MessageCircle size={16} /> WhatsApp {SUPPORT_WHATSAPP_DISPLAY}
+          </a>
+          <Link to="/" className="btn-ghost"><ArrowLeft size={16} /> Início</Link>
+        </div>
       </div>
     );
   }
+
+  const demo = isDemoStore(store);
 
   return (
     <StoreShell store={store}>
       {offline && (
         <div className="mb-4 rounded-xl bg-amber-50 px-3 py-2 text-center text-xs font-semibold text-amber-800">
           Você está offline — exibindo o catálogo salvo neste dispositivo.
+        </div>
+      )}
+      {demo && (
+        <div className="mb-4 rounded-xl bg-amber-50 px-3 py-2 text-center text-xs font-bold text-amber-800">
+          DEMONSTRAÇÃO — loja de exemplo do {SYSTEM_NAME}, sem produtos reais à venda.
         </div>
       )}
       {store.slogan && <p className="mb-4 rounded-xl bg-emerald-50 px-3 py-2 text-center text-xs font-semibold text-emerald-800">{store.slogan}</p>}
@@ -256,7 +301,38 @@ export function Store({ slug }: { slug: string }) {
         </div>
       </div>
 
-      {filtered.length === 0 ? (
+      {products.length === 0 ? (
+        <section className="card text-center">
+          <StoreIcon size={36} className="mx-auto text-brand-primary" />
+          <h2 className="mt-3 text-lg font-black text-gray-900">
+            {demo ? 'Assim fica a vitrine do seu comércio' : `Nenhum ${store.catalog_item_label} cadastrado ainda`}
+          </h2>
+          <p className="mx-auto mt-2 max-w-md text-sm text-gray-500">
+            {demo
+              ? 'Esta é a tela que o cliente vê. Quando o lojista cadastra produtos no painel, eles aparecem aqui com busca, categorias, ofertas e carrinho.'
+              : 'Esta loja ainda não publicou itens, ou o catálogo está temporariamente indisponível. Fale com a loja pelo WhatsApp abaixo.'}
+          </p>
+          <div className="mx-auto mt-5 grid max-w-lg gap-3 text-left sm:grid-cols-2">
+            {DEMO_FEATURES.map((feature) => (
+              <div key={feature.title} className="rounded-xl bg-gray-50 p-3">
+                <h3 className="text-sm font-bold text-gray-900">{feature.title}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-gray-500">{feature.text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-6 flex flex-col justify-center gap-2 sm:flex-row">
+            <a
+              href={whatsappLink(SUPPORT_WHATSAPP, `Olá! Quero criar minha loja no ${SYSTEM_NAME}.`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
+            >
+              <MessageCircle size={16} /> WhatsApp {SUPPORT_WHATSAPP_DISPLAY}
+            </a>
+            <Link to="/cadastro" className="btn-ghost">Criar minha loja</Link>
+          </div>
+        </section>
+      ) : filtered.length === 0 ? (
         <EmptyState title={`Nenhum ${store.catalog_item_label} disponível`} description="Tente outra busca ou categoria." />
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -283,14 +359,16 @@ export function Store({ slug }: { slug: string }) {
         </a>
       </div>
 
-      <button
-        type="button"
-        onClick={() => setCartOpen(true)}
-        className="fixed bottom-16 right-4 z-30 flex items-center gap-2 rounded-full bg-brand-primary px-5 py-3.5 text-sm font-bold text-white shadow-xl active:scale-95"
-      >
-        <ShoppingBag size={18} />
-        {itemCount} {itemCount === 1 ? 'item' : 'itens'} · {formatBRL(subtotal)}
-      </button>
+      {products.length > 0 && (
+        <button
+          type="button"
+          onClick={() => setCartOpen(true)}
+          className="fixed bottom-16 right-4 z-30 flex items-center gap-2 rounded-full bg-brand-primary px-5 py-3.5 text-sm font-bold text-white shadow-xl active:scale-95"
+        >
+          <ShoppingBag size={18} />
+          {itemCount} {itemCount === 1 ? 'item' : 'itens'} · {formatBRL(subtotal)}
+        </button>
+      )}
 
       <Modal open={Boolean(detail)} onClose={() => setDetail(null)} title={detail?.name ?? ''} wide>
         {detail && (

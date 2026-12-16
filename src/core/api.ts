@@ -1,5 +1,6 @@
 /** BEARTEC COMERCIO PRO CLOUD · camada de acesso a dados · 2dfce9de-de4b-57ae-a291-a170c20195cd */
-import { supabase } from './supabase';
+import { DEMO_CATEGORIES, DEMO_SLUG, DEMO_STORE, DEMO_STORE_ID } from './staticCatalog';
+import { SUPABASE_CONFIGURED, supabase } from './supabase';
 import type {
   Category,
   LicensePayment,
@@ -43,7 +44,20 @@ export async function updateMerchant(id: string, patch: Partial<Merchant>): Prom
   return data as Merchant;
 }
 
+/** Timeout curto nas leituras públicas: Supabase pausado não trava a vitrine. */
+const PUBLIC_READ_TIMEOUT_MS = 6000;
+
+function withTimeout<T>(promise: PromiseLike<T>, ms = PUBLIC_READ_TIMEOUT_MS): Promise<T> {
+  return Promise.race([
+    Promise.resolve(promise),
+    new Promise<never>((_resolve, reject) => {
+      setTimeout(() => reject(new Error('Tempo esgotado ao consultar o servidor.')), ms);
+    }),
+  ]);
+}
+
 export async function listCategories(merchantId: string): Promise<Category[]> {
+  if (merchantId === DEMO_STORE_ID) return DEMO_CATEGORIES;
   const { data, error } = await supabase
     .from('categories')
     .select('*')
@@ -69,21 +83,44 @@ export async function listProducts(merchantId: string, includeInactive = true): 
   return (data as Product[]) ?? [];
 }
 
+/**
+ * Leitura pública da vitrine — nunca lança.
+ * Supabase pausado/sem rede/sem configuração: slug "demo" cai para a vitrine
+ * de demonstração estática rotulada (staticCatalog.ts); qualquer outro slug
+ * retorna null e a tela mostra estado honesto com WhatsApp de suporte,
+ * em vez de quebrar. Se existir loja "demo" real no banco, ela tem prioridade.
+ */
 export async function getPublicStore(slug: string): Promise<PublicStore | null> {
-  const { data, error } = await supabase.from('public_stores').select('*').eq('slug', slug).maybeSingle();
-  if (error) throw error;
-  return (data as PublicStore | null) ?? null;
+  const fallback = slug === DEMO_SLUG ? DEMO_STORE : null;
+  if (!SUPABASE_CONFIGURED) return fallback;
+  try {
+    const { data, error } = await withTimeout(
+      supabase.from('public_stores').select('*').eq('slug', slug).maybeSingle(),
+    );
+    if (error) return fallback;
+    return (data as PublicStore | null) ?? fallback;
+  } catch {
+    return fallback;
+  }
 }
 
+/** Produtos públicos — nunca lança; sem banco, lista vazia (tela apresenta o sistema). */
 export async function getPublicProducts(merchantId: string): Promise<Product[]> {
-  const { data, error } = await supabase
-    .from('products')
-    .select('*')
-    .eq('merchant_id', merchantId)
-    .eq('is_active', true)
-    .order('name', { ascending: true });
-  if (error) throw error;
-  return (data as Product[]) ?? [];
+  if (merchantId === DEMO_STORE_ID || !SUPABASE_CONFIGURED) return [];
+  try {
+    const { data, error } = await withTimeout(
+      supabase
+        .from('products')
+        .select('*')
+        .eq('merchant_id', merchantId)
+        .eq('is_active', true)
+        .order('name', { ascending: true }),
+    );
+    if (error) return [];
+    return (data as Product[]) ?? [];
+  } catch {
+    return [];
+  }
 }
 
 export async function createProduct(merchantId: string, input: ProductInput): Promise<Product> {
@@ -228,6 +265,7 @@ export async function getAdminMerchants(): Promise<Merchant[]> {
 }
 
 export function subscribeToProducts(merchantId: string, onChange: (product: Product) => void) {
+  if (merchantId === DEMO_STORE_ID || !SUPABASE_CONFIGURED) return () => undefined;
   const channel = supabase
     .channel(`products:${merchantId}`)
     .on(

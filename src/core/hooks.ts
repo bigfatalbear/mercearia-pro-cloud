@@ -18,12 +18,18 @@ export function useAuth(): AuthState {
 
   useEffect(() => {
     let active = true;
-    void supabase.auth.getSession().then(({ data }) => {
-      if (active) {
-        setSession(data.session);
-        setLoading(false);
-      }
-    });
+    void supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (active) {
+          setSession(data.session);
+          setLoading(false);
+        }
+      })
+      .catch(() => {
+        // Supabase pausado/sem configuração: não travar a tela em "loading".
+        if (active) setLoading(false);
+      });
     const { data: listener } = supabase.auth.onAuthStateChange((_event, next) => {
       setSession(next);
       setLoading(false);
@@ -88,6 +94,8 @@ export function useMerchant(userId: string | undefined): MerchantState {
     setLoading(true);
     try {
       setMerchant(await getMerchant(userId));
+    } catch {
+      setMerchant(null);
     } finally {
       setLoading(false);
     }
